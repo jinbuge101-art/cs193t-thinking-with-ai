@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>网页提示注入与用户越狱</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-size="20" font-weight="bold">进阶 04　/　指令来源　　PROMPT INJECTION · JAILBREAK</text>
+<text x="44" y="119" font-size="44" font-weight="bold">谁在给 AI 下这道指令？</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<path d="M70 299H730" stroke="#abc8e1" stroke-width="2"/>
+<g stroke="#2b6cb0" stroke-width="3" fill="white"><rect x="82" y="193" width="88" height="68" rx="12"/><path d="M82 213h88m-77-10h8m-6 25h61m-61 16h41"/><circle cx="126" cy="349" r="20"/><path d="M88 404a38 30 0 0 1 76 0Z"/></g>
+<g font-weight="bold"><text x="199" y="222">间接提示注入</text><text x="199" y="363">越狱尝试</text></g>
+<g fill="#c53030" font-size="22"><text x="199" y="258">第三方网页夹带命令</text><text x="199" y="399">用户主动要求破例</text></g>
+<g fill="none" stroke="#c53030" stroke-width="4"><path d="M432 229h148l-12-12m12 12-12 12M432 370h148l-12-12m12 12-12 12"/></g>
+<g text-anchor="middle"><text x="502" y="206" font-size="20">读入材料</text><text x="502" y="347" font-size="20">直接提问</text>
+<g fill="#2b6cb0"><rect x="602" y="196" width="116" height="66" rx="12"/><rect x="602" y="337" width="116" height="66" rx="12"/></g>
+<g fill="white" font-size="30" font-weight="bold"><text x="660" y="240">AI</text><text x="660" y="381">AI</text></g></g>
+<text x="44" y="488">读网页时，分清哪些是你的要求，哪些是网页里的文字。</text>
+<text x="44" y="528" fill="#c53030" font-weight="bold">如果提问者有意绕过限制，就属于越狱尝试。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L03 · 44:47–53:57</text></svg>

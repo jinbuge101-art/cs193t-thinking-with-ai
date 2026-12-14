@@ -1,0 +1,57 @@
+Back
+
+Alt+Left Arrow
+
+Forward
+
+Alt+Right Arrow
+
+Pirate Transl
+
+Reload
+
+Ctrl+R
+
+Type somethin' below and we'll turn it into pre
+
+Save as.
+
+Ctrl+S
+
+Print...
+
+Ctrl+P
+
+Ahoy! Type yer input here.
+
+Cast...
+
+fe)
+
+Le
+
+Search this tab with Google Lens
+
+Open in reading mode
+
+Alt+Shift+R
+
+Co
+
+Send to your device
+
+fos)
+
+Translate, Arrrt
+
+es)
+
+Create QR Code for this page
+
+Translate to English
+
+View page source
+
+Ctrl+U
+
+Inspect

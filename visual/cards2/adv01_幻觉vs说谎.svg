@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>幻觉与说谎的区别</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-weight="bold" font-size="20">进阶 01　/　语言模型　　HALLUCINATION</text>
+<text x="44" y="119" font-size="44" font-weight="bold">编错了年份，就是在说谎吗？</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<rect x="83" y="188" width="634" height="73" rx="12" fill="white"/>
+<rect x="418" y="198" width="150" height="53" rx="12" fill="#2b6cb0"/>
+<g text-anchor="middle" font-weight="bold">
+<text x="299" y="235" font-size="30">这本书出版于</text><text x="493" y="235" fill="white" font-size="30">2001 年</text>
+<path d="M400 261V282H230V307M400 282H570V307M220 297L230 307 240 297M560 297L570 307 580 297" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+<text x="230" y="348" font-size="28" fill="#2b6cb0">幻觉</text><text x="570" y="348" font-size="28" fill="#c53030">说谎</text></g>
+<g text-anchor="middle"><text x="230" y="397">续写出看似合理的错答</text><text x="570" y="397">明知真相却故意误导</text></g>
+<text x="44" y="488">模型逐步预测下一个 token，可能填入错误的年份。</text>
+<text x="44" y="528" fill="#c53030" font-weight="bold">错答本身证明不了欺骗意图。先查原书的出版信息。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L01 · 58:13–59:41</text></svg>

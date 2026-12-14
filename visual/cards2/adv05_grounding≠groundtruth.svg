@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>有依据和符合事实是两回事</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-weight="bold" font-size="20">进阶 05　/　资料核验　　GROUNDING · GROUND TRUTH</text>
+<text x="44" y="119" font-size="44" font-weight="bold">引用没错，地点怎么还错了？</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<g text-anchor="middle" font-weight="bold"><text x="218" y="207" fill="#2b6cb0">Grounding · 回答的依据</text><text x="582" y="207" fill="#2f855a">Ground truth · 实际情况</text></g>
+<path d="M106 230H294l36 36v145H106Z" fill="white"/><path d="M294 230v36h36" fill="#abc8e1"/>
+<path d="M459 291l123-59 123 59zM471 300h222v94H471Z" fill="white"/>
+<path d="M480 301v90m204 0v-90M452 399h260" fill="none" stroke="#2f855a" stroke-width="8"/>
+<g text-anchor="middle"><text x="218" y="286" font-size="22">秋季读书会初稿</text><path d="M132 305H304" stroke="#abc8e1" stroke-width="2"/>
+<text x="218" y="367" font-size="36" font-weight="bold" fill="#c53030">周五 · 东楼</text><text x="400" y="345" font-size="62" fill="#c53030">≠</text>
+<text x="582" y="280" font-size="20">变更后</text><text x="582" y="360" font-size="36" font-weight="bold" fill="#2f855a">周五 · 西楼</text></g>
+<text x="44" y="488">模型只读到初稿，答「东楼」有依据，却漏了场地变更。</text>
+<text x="44" y="528" fill="#c53030" font-weight="bold">先核对场次，再看主办方有没有发过更正通知。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L02 · 13:48　/　L03 补讲 §2.2–2.3　/　L06 · 58:41</text></svg>

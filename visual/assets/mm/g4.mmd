@@ -1,0 +1,17 @@
+flowchart LR
+    S[练习目标与本人先做] --> G1[绿色 · Concept explainer 概念解释者<br/>先说卡点，再用解释重述并举新例是练；只听懂现成解释是替代]
+    S --> G2[绿色 · Practice question generator 练习题生成者<br/>先定目标并作答，再用题目练是练；只看题和答案是替代]
+    S --> G3[绿色 · Debate spar partner 辩论伙伴<br/>先提出立场和证据，再让模型反驳是练；让模型替自己形成观点是替代]
+    S --> G4[绿色 · Accessibility aid 无障碍辅助<br/>把格式或感官障碍转换掉后亲自完成任务是增益；把目标能力也交出去是替代]
+    S --> Y1[黄色 · Grader 预评分者<br/>先自评再比较理由是练；把分数当结论是替代]
+    S --> Y2[黄色 · Feedback generator 反馈生成者<br/>先解释选择再据反馈修订是练；照抄改法是替代]
+    S --> Y3[黄色 · Brainstormer 头脑风暴者<br/>先列自己的方向再扩展是练；直接采用模型方案是替代]
+    S --> Y4[黄色 · Search engine · identify sources 搜索与找来源<br/>用结果建立清单并核实原文是练；把检索结果当知识是替代]
+    S --> Y5[黄色 · Reading summary generator 阅读摘要生成器<br/>先读原文再用摘要查漏是练；只读摘要是替代]
+    S --> R1[红色 · Copy editor 文字编辑<br/>保留自己的论证与表达后校对是增益；让模型代写正在学习的表达是替代]
+    classDef green fill:#d9f2df,stroke:#2f7d45,color:#16351e
+    classDef yellow fill:#fff2bf,stroke:#a17800,color:#4a3900
+    classDef red fill:#ffd9d9,stroke:#a33a3a,color:#4a1717
+    class G1,G2,G3,G4 green
+    class Y1,Y2,Y3,Y4,Y5 yellow
+    class R1 red

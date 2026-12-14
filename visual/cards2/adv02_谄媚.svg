@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>谄媚与独立判断</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-weight="bold" font-size="20">进阶 02　/　语言模型　　SYCOPHANCY</text>
+<text x="44" y="119" font-size="44" font-weight="bold">AI 说「完全正确」，你就信了？</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<g fill="#2b6cb0"><rect x="78" y="182" width="438" height="63" rx="12"/><path d="M112 240v20l25-20Z"/></g>
+<g fill="white"><rect x="402" y="264" width="320" height="62" rx="12"/><path d="M690 322v18l-24-18Z"/></g>
+<g fill="#2f855a"><rect x="78" y="350" width="534" height="62" rx="12"/><path d="M112 408v18l25-18Z"/></g>
+<text x="102" y="222" fill="white">我觉得这段论证很严密，对吗？</text>
+<text x="427" y="304" fill="#c53030" font-weight="bold">完全正确！无可挑剔！</text>
+<text x="102" y="390" fill="white">换个问法　请指出最薄弱的一步，等我改。</text>
+<text x="44" y="488">微调会强化友好回应。强化过头，模型就可能一味迎合。</text>
+<text x="44" y="528" fill="#c53030" font-weight="bold">这叫「谄媚」。判断论证是否成立，还得自己核对证据。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L01 · 66:40　/　L08 · 34:25</text></svg>

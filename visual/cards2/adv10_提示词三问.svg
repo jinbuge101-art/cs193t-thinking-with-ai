@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>提示词三问，用一道迁移题做自检</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-weight="bold" font-size="20">进阶 10　/　学习自检　　BEFORE YOU PROMPT</text>
+<text x="44" y="119" font-size="44" font-weight="bold">按下发送键前，先问自己三句</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<path d="M104 217V381" stroke="#abc8e1" stroke-width="5"/>
+<g fill="#2b6cb0"><circle cx="104" cy="217" r="26"/><circle cx="104" cy="299" r="26"/><circle cx="104" cy="381" r="26" fill="#2f855a"/></g>
+<g text-anchor="middle" font-size="25" font-weight="bold" fill="white"><text x="104" y="226">1</text><text x="104" y="308">2</text><text x="104" y="390">3</text></g>
+<g font-weight="bold"><text x="153" y="226">我要练到哪一级？</text><text x="153" y="308">哪步必须我来？</text><text x="153" y="390">怎么证明我会了？</text></g>
+<g fill="white"><rect x="390" y="185" width="338" height="64" rx="12"/><rect x="390" y="267" width="338" height="64" rx="12"/><rect x="390" y="349" width="338" height="64" rx="12"/></g>
+<g font-size="22"><text x="411" y="225">应用，能逐格处理二维表。</text><text x="411" y="307">我来选方法，写遍历步骤。</text><text x="411" y="389" fill="#2f855a" font-weight="bold">换一张表，独立做完再核对。</text></g>
+<text x="44" y="488">把三句回答写进提示词，给 AI 留下出题和核对的工作。</text>
+<text x="44" y="528" fill="#2b6cb0" font-weight="bold">「请换个情境出题，别提示方法，等我写完再检查。」</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L08 · 11:35–12:21、27:27–29:02　/　执行手册 §1</text>
+</svg>

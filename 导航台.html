@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7fafc">
+<title>AI 思维课 · 总导航台</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7fafc;--paper:#fff;--ink:#1a202c;--muted:#64748b;--line:#e2e8f0;--blue:#2b6cb0;--blue-soft:#ebf4ff;--shadow:0 12px 36px rgba(31,50,81,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#1a202c;--paper:#222b3a;--ink:#edf2f7;--muted:#a0aec0;--line:#3b4658;--blue:#90cdf4;--blue-soft:#26384d;--shadow:0 12px 36px rgba(0,0,0,.18)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Microsoft YaHei",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.top{position:sticky;z-index:5;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.topin{display:flex;align-items:center;gap:20px;min-height:68px}.brand{font-weight:750;white-space:nowrap;color:var(--ink);letter-spacing:-.03em}.search{position:relative;flex:1}.search input{width:100%;height:42px;padding:0 42px 0 14px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit;outline:none}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 20%,transparent)}.search kbd{position:absolute;right:12px;top:9px;color:var(--muted);font-size:12px}.hero{padding:58px 0 42px}.eyebrow{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;letter-spacing:-.055em;margin:12px 0 12px}.hero p{max-width:650px;color:var(--muted);font-size:17px;margin:0}.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.stat{border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted);font-size:13px}.section{padding:24px 0 46px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}.sectionhead h2{font-size:23px;letter-spacing:-.03em;margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.route{position:relative;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--shadow);transition:transform .18s,border-color .18s}.route:hover{transform:translateY(-3px);border-color:var(--blue);text-decoration:none}.route .num{font-size:12px;color:var(--muted);letter-spacing:.1em}.route strong{display:block;color:var(--ink);font-size:19px;line-height:1.35;margin:12px 0 6px}.route span:last-child{font-size:13px;color:var(--blue)}.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lesson{padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.lessonhead{display:flex;justify-content:space-between;gap:12px;align-items:start}.lessonid{color:var(--blue);font-size:12px;font-weight:750;letter-spacing:.08em}.lesson h3{margin:4px 0 5px;font-size:17px;line-height:1.35}.duration{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}.lesson p{font-size:13px;color:var(--muted);margin:6px 0 14px;min-height:42px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.actions a,.actions .missing{display:block;text-align:center;padding:5px 2px;border-radius:7px;background:var(--blue-soft);font-size:11px;white-space:nowrap}.actions .missing{color:var(--muted);background:color-mix(in srgb,var(--line) 38%,transparent)}.hint{font-size:12px;color:var(--muted);margin-top:12px}.groups{display:grid;gap:10px}details.group{border:1px solid var(--line);border-radius:13px;background:var(--paper);overflow:hidden}details.group>summary{cursor:pointer;list-style:none;padding:15px 17px;display:flex;align-items:center;justify-content:space-between;font-weight:700}details.group>summary::-webkit-details-marker{display:none}details.group>summary:after{content:"＋";color:var(--muted);font-size:17px}details[open].group>summary:after{content:"−"}.groupdesc{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}.groupbody{padding:0 16px 16px}.filegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.file{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-width:0}.file a{font-size:13px;font-weight:650;overflow-wrap:anywhere}.file p{font-size:12px;color:var(--muted);margin:3px 0}.meta{font-size:11px;color:var(--muted)}.sourcebox{padding:13px;border-radius:10px;background:var(--bg);color:var(--muted);font-size:13px}.sourcebox a{display:inline-block;margin:4px 8px 0 0}#empty{display:none;text-align:center;padding:32px;color:var(--muted)}footer{padding:30px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footstats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}.footstats b{color:var(--ink)}.notice{color:var(--muted);font-size:12px}
+@media(max-width:760px){.wrap{width:min(100% - 28px,600px)}.topin{gap:11px;min-height:60px}.brand{font-size:13px}.search input{height:39px;font-size:13px}.hero{padding:39px 0 27px}.hero p{font-size:15px}.routes{grid-template-columns:1fr;gap:9px}.route{min-height:120px;padding:16px}.route strong{font-size:17px;margin:7px 0 3px}.lessons{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.lesson{padding:13px}.lesson h3{font-size:15px}.lesson p{font-size:12px;min-height:58px}.actions{gap:4px}.actions a,.actions .missing{font-size:10px}.filegrid{grid-template-columns:1fr}.section{padding:19px 0 35px}.sectionhead h2{font-size:20px}}
+@media(max-width:390px){.lessons{grid-template-columns:1fr}.lesson p{min-height:0}}
+[hidden]{display:none!important}
+.routes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.practice,.actions a:last-child{background:var(--blue);color:var(--paper)}
+.practice strong,.practice .num,.practice span:last-child{color:inherit}
+.actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+.actions a{padding:9px 0;font-size:12px}
+#cards .filegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cards .file a{font-size:16px}
+@media(max-width:940px){.routes,.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:24px 0 0}.route{min-height:120px;padding:14px}.stats{margin-top:12px}}
+@media(max-width:760px){.hero{padding:20px 0 0}.hero h1{font-size:26px}.hero p,.eyebrow,.stats,#start p{display:none}.route{padding:12px}.route strong{font-size:16px}.route .num{font-size:11px;letter-spacing:0}.search{min-width:0}.search kbd{display:none}.search input{padding:0 8px;font-size:16px}#cards .filegrid{grid-template-columns:1fr}}
+@media(max-width:640px){.lessons{grid-template-columns:1fr}.lesson p{min-height:0}.actions a{padding:11px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><a class="brand" href="#top">AI 思维课 / 导航</a><label class="search"><input id="q" type="search" placeholder="搜主题、文件或题目…" autocomplete="off" aria-label="搜索所有材料"><kbd>/</kbd></label></div></header>
+<main id="top" class="wrap">
+<section class="hero"><div class="eyebrow">A practical map for learning with AI</div><h1>先选你现在要做的事。</h1><p>九讲课程、练习、图解和参考资料放在一张地图里。点入口直接开始，也可以搜关键词找到对应材料。</p><div class="stats"><span class="stat">9 讲课程</span><span class="stat">117 道练习题</span><span class="stat">24 张知识卡片</span><span class="stat">4 张漫画海报</span></div></section>
+<section class="section" id="start"><div class="sectionhead"><div><h2>从这里开始</h2><p>不用先看目录，选最接近你目标的一条。</p></div></div><div class="routes">
+<a class="route searchable" data-search="我只想知道用 AI 会不会变傻 不变傻 学习 执行手册 L08" href="手册/L08_执行手册.md"><span class="num">01 / 先解决一个问题</span><strong>我只想知道用 AI 会不会变傻</strong><span>读 L08 执行手册 →</span></a>
+<a class="route searchable" data-search="我要系统学完这门课 学习计划 八周 九讲" href="学习计划_8周.md"><span class="num">02 / 按节奏走完课程</span><strong>我要系统学完这门课</strong><span>打开 8 周学习计划 →</span></a>
+<a class="route searchable practice" data-search="题库 自测 随机抽题" href="题库/随机抽题.html"><span class="num">03 / 检验学习效果</span><strong>我要刷题检验</strong><span>从 117 道题中随机抽题 →</span></a>
+<a class="route searchable" data-search="我要查一个具体概念 术语 总表 查询" href="综合/术语总表.md"><span class="num">04 / 查一个概念</span><strong>我要查一个具体概念</strong><span>查综合术语总表 →</span></a>
+</div></section>
+<section class="section" id="lessons"><div class="sectionhead"><div><h2>九讲卡片墙</h2><p>每讲 12 道单讲题、1 道跨讲题。选择刷题可直接按讲练习。</p></div></div><div class="lessons">
+<article class="lesson searchable" data-search="L01 Introduction to AI 人工智能 LLM 上下文工程 怎么工作 72分钟 统计工具"><div class="lessonhead"><div><div class="lessonid">LESSON 01</div><h3>AI 怎么工作</h3></div><span class="duration">72 分钟</span></div><p>把语言模型看作统计工具，理解模型、token 与上下文。</p><div class="actions"><a href="notes/L01_LLM与上下文工程.md">读书稿</a><a href="notes_图解/L01_图文版.md">图文版</a><a href="补充/深挖/L01_深挖.md">深挖</a><a href="visual/补讲/L01_补讲.md">补讲</a><a href="题库/随机抽题.html#L01">刷题</a></div></article>
+<article class="lesson searchable" data-search="L02 Core Prompting 提示词核心技能 提示词 上下文腐化 76分钟"><div class="lessonhead"><div><div class="lessonid">LESSON 02</div><h3>提示词与上下文腐化</h3></div><span class="duration">76 分钟</span></div><p>组织提示、管理上下文，让模型更稳定地完成任务。</p><div class="actions"><a href="notes/L02_提示词与上下文腐化.md">读书稿</a><a href="notes_图解/L02_图文版.md">图文版</a><a href="补充/深挖/L02_深挖.md">深挖</a><a href="visual/补讲/L02_补讲.md">补讲</a><a href="题库/随机抽题.html#L02">刷题</a></div></article>
+<article class="lesson searchable" data-search="L03 Managing Sources 记忆 RAG 提示注入 63分钟 来源"><div class="lessonhead"><div><div class="lessonid">LESSON 03</div><h3>记忆、RAG 与提示注入</h3></div><span class="duration">63 分钟</span></div><p>管理信息来源和模型记忆，认识检索与提示注入风险。</p><div class="actions"><a href="notes/L03_AI记忆_RAG_提示注入.md">读书稿</a><a href="notes_图解/L03_图文版.md">图文版</a><a href="补充/深挖/L03_深挖.md">深挖</a><a href="visual/补讲/L03_补讲.md">补讲</a><a href="题库/随机抽题.html#L03">刷题</a></div></article>
+<article class="lesson searchable" data-search="L04 Guest Panel 三位教授座谈 研究 使用 AI 71分钟"><div class="lessonhead"><div><div class="lessonid">LESSON 04</div><h3>三位教授座谈</h3></div><span class="duration">71 分钟</span></div><p>从研究实践切入，比较不同学科如何与 AI 协作。</p><div class="actions"><a href="notes/GP_在研究中使用AI_座谈.md">读书稿</a><a href="notes_图解/L04_图文版.md">图文版</a><a href="补充/深挖/L04_深挖.md">深挖</a><a href="visual/补讲/L04_补讲.md">补讲</a><a href="题库/随机抽题.html#L04">刷题</a></div></article>
+<article class="lesson searchable" data-search="L05 AI Taking Action Agent MCP 安全 行动 59分钟"><div class="lessonhead"><div><div class="lessonid">LESSON 05</div><h3>Agent、MCP 与安全</h3></div><span class="duration">59 分钟</span></div><p>理解 AI 如何调用工具，以及行动权限带来的安全边界。</p><div class="actions"><a href="notes/L05_Agent_MCP_安全.md">读书稿</a><a href="notes_图解/L05_图文版.md">图文版</a><a href="补充/深挖/L05_深挖.md">深挖</a><a href="visual/补讲/L05_补讲.md">补讲</a><a href="题库/随机抽题.html#L05">刷题</a></div></article>
+<article class="lesson searchable" data-search="L06 Control Your AI vibe coding 风险 评估 69分钟"><div class="lessonhead"><div><div class="lessonid">LESSON 06</div><h3>Vibe coding、风险与评估</h3></div><span class="duration">69 分钟</span></div><p>用评估与验证掌控 AI 输出，不把“能运行”当成正确。</p><div class="actions"><a href="notes/L06_VibeCoding_风险_评估.md">读书稿</a><a href="notes_图解/L06_图文版.md">图文版</a><a href="补充/深挖/L06_深挖.md">深挖</a><a href="visual/补讲/L06_补讲.md">补讲</a><a href="题库/随机抽题.html#L06">刷题</a></div></article>
+<article class="lesson searchable" data-search="L07 Count the Cost token 能耗 API key 成本 49分钟"><div class="lessonhead"><div><div class="lessonid">LESSON 07</div><h3>Token、能耗与 API Key</h3></div><span class="duration">49 分钟</span></div><p>看懂模型调用的 token、能耗、费用与密钥管理。</p><div class="actions"><a href="notes/L07_Token_能耗_APIKey.md">读书稿</a><a href="notes_图解/L07_图文版.md">图文版</a><a href="补充/深挖/L07_深挖.md">深挖</a><a href="visual/补讲/L07_补讲.md">补讲</a><a href="题库/随机抽题.html#L07">刷题</a></div></article>
+<article class="lesson searchable" data-search="L08 Staying Sharp 保持锋利 学习 不废掉脑子 60分钟 执行手册"><div class="lessonhead"><div><div class="lessonid">LESSON 08</div><h3>用 AI 学习而不废掉脑子</h3></div><span class="duration">60 分钟</span></div><p>把 AI 当教练，保留练习、判断和独立思考的部分。</p><div class="actions"><a href="notes/L08_用AI学习而不废掉脑子.md">读书稿</a><a href="notes_图解/L08_图文版.md">图文版</a><a href="补充/深挖/L08_深挖.md">深挖</a><a href="visual/补讲/L08_补讲.md">补讲</a><a href="题库/随机抽题.html#L08">刷题</a></div></article>
+<article class="lesson searchable" data-search="L09 Standing on Shoulders AI 版权 著作权 78分钟"><div class="lessonhead"><div><div class="lessonid">LESSON 09</div><h3>AI 与版权</h3></div><span class="duration">78 分钟</span></div><p>梳理生成式 AI 的版权争点、判例与实际行动选择。</p><div class="actions"><a href="notes/L09_AI与版权.md">读书稿</a><a href="notes_图解/L09_图文版.md">图文版</a><a href="补充/深挖/L09_深挖.md">深挖</a><a href="visual/补讲/L09_补讲.md">补讲</a><a href="题库/随机抽题.html#L09">刷题</a></div></article>
+</div></section>
+<section class="section" id="cards"><div class="sectionhead"><h2>卡片与漫画</h2></div><div class="filegrid">
+<div class="file searchable"><a href="visual/cards/预览.html">12 张基础卡片</a><p>从 token、上下文窗口到提示词三要素。</p></div>
+<div class="file searchable" data-search="幻觉vs说谎 谄媚 三个词的区别 注入vs越狱 grounding≠groundtruth 看起来会≠真的会 挣扎是信号 三种记忆 agent为什么跑飞 提示词三问 披露三件事 成本直觉"><a href="visual/cards2/卡片册.html">12 张进阶卡片</a><p>辨析幻觉、谄媚与记忆等概念。<a href="visual/cards2/卡片册.pdf">打印版 PDF</a></p></div>
+<div class="file searchable"><a href="visual/cards/预览.html#posters">4 张漫画海报</a><p>好教练、看答案不等于会做、战略隐瞒与不外包区。</p></div>
+</div></section>
+<section class="section" id="library"><div class="sectionhead"><div><h2>按材料类型逛</h2><p>展开分组查看实际存在的文件。搜寻会实时过滤下方目录。</p></div></div><div class="groups" id="groups">
+<details class="group" open><summary><span>学习主线<span class="groupdesc">读书稿、图文版 · Markdown 文件请用 Typora / Obsidian / VS Code 打开。</span></span></summary><div class="groupbody"><div class="filegrid">
+<div class="file searchable" data-search="README 课程总览 九讲地图 课程入口"><a href="README.md">README.md</a><p>课程总览、九讲地图与学习入口。</p><span class="meta">Markdown · 项目导览</span></div>
+<div class="file searchable" data-search="材料地图 使用顺序 可信度 目录说明"><a href="材料地图.md">材料地图.md</a><p>按目标选择材料，了解目录、使用时机与可信度。</p><span class="meta">Markdown · 使用指南</span></div>
+<div class="file searchable" data-search="学习计划 八周 每周安排"><a href="学习计划_8周.md">学习计划_8周.md</a><p>九讲课程的八周学习节奏与每周固定动作。</p><span class="meta">Markdown · 学习计划</span></div>
+<div class="file searchable" data-search="审计报告 整改 token"><a href="AUDIT_审计报告.md">AUDIT_审计报告.md</a><p>课程材料审计与整改记录。</p><span class="meta">Markdown · 项目记录</span></div>
+<div class="file searchable" data-search="读书稿 L01 LLM 上下文工程"><a href="notes/L01_LLM与上下文工程.md">L01_LLM与上下文工程.md</a><p>模型、token、上下文窗口与基本工作方式。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="读书稿 L02 提示词 上下文腐化"><a href="notes/L02_提示词与上下文腐化.md">L02_提示词与上下文腐化.md</a><p>提示词核心技能与上下文管理。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="读书稿 L03 记忆 RAG 提示注入"><a href="notes/L03_AI记忆_RAG_提示注入.md">L03_AI记忆_RAG_提示注入.md</a><p>记忆、检索增强生成与提示注入。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="读书稿 L04 教授座谈 研究 AI"><a href="notes/GP_在研究中使用AI_座谈.md">GP_在研究中使用AI_座谈.md</a><p>三位教授围绕研究中使用 AI 的座谈。</p><span class="meta">Markdown · L04 座谈</span></div>
+<div class="file searchable" data-search="读书稿 L05 Agent MCP 安全"><a href="notes/L05_Agent_MCP_安全.md">L05_Agent_MCP_安全.md</a><p>Agent、MCP 与行动安全。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="读书稿 L06 Vibe Coding 风险 评估"><a href="notes/L06_VibeCoding_风险_评估.md">L06_VibeCoding_风险_评估.md</a><p>Vibe coding 实践、风险与评估方法。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="读书稿 L07 Token 能耗 API Key"><a href="notes/L07_Token_能耗_APIKey.md">L07_Token_能耗_APIKey.md</a><p>调用成本、能耗、token 与 API 密钥。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="读书稿 L08 学习 不废脑子"><a href="notes/L08_用AI学习而不废掉脑子.md">L08_用AI学习而不废掉脑子.md</a><p>如何使用 AI 同时保持独立学习能力。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="读书稿 L09 AI 版权"><a href="notes/L09_AI与版权.md">L09_AI与版权.md</a><p>人工智能与版权争议的课程笔记。</p><span class="meta">Markdown · 读书稿</span></div>
+<div class="file searchable" data-search="图文版 L01"><a href="notes_图解/L01_图文版.md">L01_图文版.md</a><p>第一讲图文讲解。</p><span class="meta">Markdown · 图文版</span></div><div class="file searchable" data-search="图文版 L02"><a href="notes_图解/L02_图文版.md">L02_图文版.md</a><p>第二讲图文讲解。</p><span class="meta">Markdown · 图文版</span></div><div class="file searchable" data-search="图文版 L03"><a href="notes_图解/L03_图文版.md">L03_图文版.md</a><p>第三讲图文讲解。</p><span class="meta">Markdown · 图文版</span></div>
+<div class="file searchable"><a href="notes_图解/L04_图文版.md">L04_图文版.md</a><p>课堂截图与讲解</p></div>
+<div class="file searchable"><a href="notes_图解/L05_图文版.md">L05_图文版.md</a><p>课堂截图与讲解</p></div>
+<div class="file searchable"><a href="notes_图解/L06_图文版.md">L06_图文版.md</a><p>课堂截图与讲解</p></div>
+<div class="file searchable"><a href="notes_图解/L07_图文版.md">L07_图文版.md</a><p>课堂截图与讲解</p></div>
+<div class="file searchable"><a href="notes_图解/L08_图文版.md">L08_图文版.md</a><p>课堂截图与讲解</p></div>
+<div class="file searchable"><a href="notes_图解/L09_图文版.md">L09_图文版.md</a><p>课堂截图与讲解</p></div>
+</div></div></details>
+<details class="group"><summary><span>深度材料<span class="groupdesc">PPT 补遗、逐页深挖、专题手册 · Markdown 用本地编辑器打开。</span></span></summary><div class="groupbody"><div class="filegrid">
+<div class="file searchable"><a href="手册/L04_嘉宾学科背景.md">L04_嘉宾学科背景.md</a><p>三位教授的研究领域</p></div>
+<div class="file searchable"><a href="手册/L08_一页纸.md">L08_一页纸.md</a><p>用 AI 学习的速查清单</p></div>
+<div class="file searchable" data-search="补充 PPT 补遗 9讲"><a href="补充/">补充/</a><p>9 讲 PPT 补遗与 PPT 图像信息，共 10 份 Markdown。</p><span class="meta">实际目录 · Markdown</span></div>
+<div class="file searchable" data-search="深挖 逐页分析 PPT 9讲"><a href="补充/深挖/">补充/深挖/</a><p>L01–L09 逐页深挖，梳理每页在论证中的作用。</p><span class="meta">实际目录 · 9 份 Markdown</span></div>
+<div class="file searchable" data-search="L01 图解重写 手册"><a href="手册/L01_图解重写.md">L01_图解重写.md</a><p>第一讲从零图解重写。</p><span class="meta">Markdown · 专题手册</span></div><div class="file searchable" data-search="L04 观点交锋 地图"><a href="手册/L04_观点交锋地图.md">L04_观点交锋地图.md</a><p>第四讲座谈中的观点交锋地图。</p><span class="meta">Markdown · 专题手册</span></div><div class="file searchable" data-search="L04 嘉宾 学科背景"><a href="手册/L04_嘉宾学科背景.md">L04_嘉宾学科背景.md</a><p>座谈嘉宾的学科背景资料。</p><span class="meta">Markdown · 专题手册</span></div><div class="file searchable" data-search="L08 一页纸 学习"><a href="手册/L08_一页纸.md">L08_一页纸.md</a><p>保持学习锋利的单页原则摘要。</p><span class="meta">Markdown · 专题手册</span></div><div class="file searchable" data-search="L08 执行手册 不外包区"><a href="手册/L08_执行手册.md">L08_执行手册.md</a><p>包含自检、角色速查、提示词与每周练习。</p><span class="meta">Markdown · 学习执行指南</span></div><div class="file searchable" data-search="L08 打印版 执行手册 HTML"><a href="手册/L08_执行手册_打印版.html">L08_执行手册_打印版.html</a><p>执行手册的打印友好版。</p><span class="meta">HTML · 可浏览</span></div><div class="file searchable" data-search="L09 版权 时间线 行动指南"><a href="手册/L09_版权时间线与行动指南.md">L09_版权时间线与行动指南.md</a><p>版权争点时间线与行动建议。</p><span class="meta">Markdown · 专题手册</span></div>
+<div class="file searchable" data-search="视觉补讲 L01 L09"><a href="visual/补讲/">visual/补讲/</a><p>九讲补充讲解，按讲次补足背景与延伸说明。</p><span class="meta">实际目录 · 9 份 Markdown</span></div>
+</div></div></details>
+<details class="group"><summary><span>动手材料<span class="groupdesc">作业、自练与题库 · Markdown 用本地编辑器打开。</span></span></summary><div class="groupbody"><div class="filegrid">
+<div class="file searchable"><a href="题库/题库总表.md">题库总表.md</a><p>按讲次查阅 117 道题与答案</p></div>
+<div class="file searchable"><a href="题库/错题本模板.md">错题本模板.md</a><p>记录错因与复习计划</p></div>
+<div class="file searchable" data-search="作业手册 总览 前置准备"><a href="作业手册/00_总览与前置准备.md">00_总览与前置准备.md</a><p>作业手册总览、前置准备与使用说明。</p><span class="meta">Markdown · 作业导航</span></div>
+<div class="file searchable" data-search="A1 作业 AI 基础"><a href="作业手册/A1_AI基础.md">A1_AI基础.md</a><p>AI 基础练习。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A2 模型 提示词 作业"><a href="作业手册/A2_模型与提示词.md">A2_模型与提示词.md</a><p>模型与提示词练习。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A3 素材 上下文 作业"><a href="作业手册/A3_素材与上下文.md">A3_素材与上下文.md</a><p>素材准备与上下文组织练习。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A4 深度研究 科研 作业"><a href="作业手册/A4_深度研究与科研.md">A4_深度研究与科研.md</a><p>深度研究与科研场景练习。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A5 办公 浏览器 Agent 作业"><a href="作业手册/A5_办公与浏览器Agent.md">A5_办公与浏览器Agent.md</a><p>办公与浏览器 Agent 任务。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A6 编码 Agent 作业"><a href="作业手册/A6_编码Agent.md">A6_编码Agent.md</a><p>编码 Agent 练习。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A7 评估 作业"><a href="作业手册/A7_评估.md">A7_评估.md</a><p>评估 AI 输出与结果质量。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A8 API 密钥 作业"><a href="作业手册/A8_API与密钥.md">A8_API与密钥.md</a><p>API 调用与密钥管理练习。</p><span class="meta">Markdown · 作业</span></div><div class="file searchable" data-search="A9 声音 期末项目 作业"><a href="作业手册/A9_你的声音与期末项目.md">A9_你的声音与期末项目.md</a><p>形成个人表达与课程期末项目。</p><span class="meta">Markdown · 作业</span></div>
+<div class="file searchable" data-search="自练题库 8个 练习"><a href="exercises/自练题库.md">自练题库.md</a><p>八个轻量练习，适合快速动手。</p><span class="meta">Markdown · 自练</span></div>
+</div></div></details>
+<details class="group"><summary><span>可视化<span class="groupdesc">知识图谱、交互图解 HTML、SVG 卡片与预览。</span></span></summary><div class="groupbody"><div class="filegrid">
+<div class="file searchable" data-search="知识图谱 课程概念"><a href="visual/知识图谱.md">知识图谱.md</a><p>串联课程核心概念的总图。</p><span class="meta">Markdown · 图谱说明</span></div><div class="file searchable" data-search="visual README 可视化"><a href="visual/README.md">visual/README.md</a><p>可视化目录说明。</p><span class="meta">Markdown · 目录说明</span></div>
+<div class="file searchable" data-search="图解 HTML L01"><a href="visual/L01_图解.html">L01_图解.html</a><p>第一讲图文并排，带课堂截图。</p><span class="meta">HTML · 可浏览</span></div><div class="file searchable" data-search="图解 HTML L02"><a href="visual/L02_图解.html">L02_图解.html</a><p>第二讲图文并排。</p><span class="meta">HTML · 可浏览</span></div><div class="file searchable" data-search="图解 HTML L03"><a href="visual/L03_图解.html">L03_图解.html</a><p>第三讲图文并排。</p><span class="meta">HTML · 可浏览</span></div><div class="file searchable" data-search="图解 HTML L05"><a href="visual/L05_图解.html">L05_图解.html</a><p>第五讲图文并排。</p><span class="meta">HTML · 可浏览</span></div><div class="file searchable" data-search="图解 HTML L06"><a href="visual/L06_图解.html">L06_图解.html</a><p>第六讲图文并排。</p><span class="meta">HTML · 可浏览</span></div><div class="file searchable" data-search="图解 HTML L07"><a href="visual/L07_图解.html">L07_图解.html</a><p>第七讲图文并排。</p><span class="meta">HTML · 可浏览</span></div><div class="file searchable" data-search="图解 HTML L09 版权 争点"><a href="visual/L09_版权争点全景.html">L09_版权争点全景.html</a><p>第九讲版权争点全景。</p><span class="meta">HTML · 可浏览</span></div>
+<div class="file searchable" data-search="知识卡片 SVG 预览"><a href="visual/cards/预览.html">知识卡片预览.html</a><p>浏览 12 张知识卡片与 4 张主题海报。</p><span class="meta">HTML · 卡片入口</span></div>
+<div class="file searchable" data-search="卡片 token SVG"><a href="visual/cards/card01_什么是token.svg">card01_什么是token.svg</a><p>什么是 token。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 幻觉 SVG"><a href="visual/cards/card02_为什么会幻觉.svg">card02_为什么会幻觉.svg</a><p>模型为什么会产生幻觉。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 上下文窗口 SVG"><a href="visual/cards/card03_上下文窗口.svg">card03_上下文窗口.svg</a><p>上下文窗口的概念图。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 上下文腐化 SVG"><a href="visual/cards/card04_上下文腐化.svg">card04_上下文腐化.svg</a><p>上下文腐化示意。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 提示词三要素 SVG"><a href="visual/cards/card05_提示词三要素.svg">card05_提示词三要素.svg</a><p>提示词的三个关键要素。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 RAG SVG"><a href="visual/cards/card06_RAG是什么.svg">card06_RAG是什么.svg</a><p>RAG 的基本工作方式。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 提示注入 SVG"><a href="visual/cards/card07_提示注入.svg">card07_提示注入.svg</a><p>提示注入风险示意。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 Agent 七部分 SVG"><a href="visual/cards/card08_agent七部分.svg">card08_agent七部分.svg</a><p>Agent 的七个组成部分。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 大象 金鱼 SVG"><a href="visual/cards/card09_大象与金鱼.svg">card09_大象与金鱼.svg</a><p>记忆机制的视觉比喻。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 vibe coding 三步 SVG"><a href="visual/cards/card10_vibe-coding三步.svg">card10_vibe-coding三步.svg</a><p>Vibe coding 的三步流程。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 成本 三层 SVG"><a href="visual/cards/card11_成本三层.svg">card11_成本三层.svg</a><p>AI 成本的三个层次。</p><span class="meta">SVG · 知识卡片</span></div><div class="file searchable" data-search="卡片 Bloom 六级 SVG"><a href="visual/cards/card12_Bloom六级.svg">card12_Bloom六级.svg</a><p>Bloom 学习层级。</p><span class="meta">SVG · 知识卡片</span></div>
+</div></div></details>
+<details class="group"><summary><span>参考资料<span class="groupdesc">概念关系、术语解释、课程边界与官方书单。</span></span></summary><div class="groupbody"><div class="filegrid"><div class="file searchable" data-search="综合 概念依赖图"><a href="综合/概念依赖图.md">概念依赖图.md</a><p>课程概念之间的前置与后续关系。</p><span class="meta">Markdown · 综合参考</span></div><div class="file searchable" data-search="术语总表 查术语"><a href="综合/术语总表.md">术语总表.md</a><p>按术语查找定义与课程语境。</p><span class="meta">Markdown · 综合参考</span></div><div class="file searchable" data-search="课程边界 没回答什么"><a href="综合/课程边界_没回答什么.md">课程边界_没回答什么.md</a><p>标注课程覆盖范围与没有回答的问题。</p><span class="meta">Markdown · 综合参考</span></div><div class="file searchable" data-search="延伸阅读 官方书单"><a href="延伸阅读/书单.md">书单.md</a><p>官方推荐的延伸阅读。</p><span class="meta">Markdown · 参考资料</span></div></div></div></details>
+<details class="group"><summary><span>原始材料<span class="groupdesc">不是给人直接读的 · 字幕、讲义、作业原件和网页存档。</span></span></summary><div class="groupbody"><div class="sourcebox">原始材料目录共 779 个文件，保留原始格式供核对。文件夹链接适用于支持本地目录浏览的浏览器；若未打开，请用文件管理器进入对应目录。<br><a href="_src/subs/">字幕 · 9</a><a href="_src/slides/">讲义 / 截图 / OCR · 369</a><a href="_src/pdf/">作业 PDF 等 · 29</a><a href="_src/site/">课程站存档 · 62</a><a href="_src/toc/">目录页 · 8</a><a href="_src/shots/">课堂截图 · 302</a></div></div></details>
+</div></section>
+<section class="section" id="questions" hidden><div class="sectionhead"><h2>题库匹配 <span id="hits" aria-live="polite"></span></h2></div><div class="filegrid">
+<a class="file searchable" href="题库/随机抽题.html#L01-Q01"><span class="meta">L01-Q01 · AI 怎么工作</span><br>为什么讲师说 AI 是一个“移动的靶子”？本课又如何收窄讨论范围？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q02"><span class="meta">L01-Q02 · AI 怎么工作</span><br>分别说明 LLM、multimodal、generative AI 和 classifier 的侧重点。为什么不能只用其中一个词替代其他词？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q03"><span class="meta">L01-Q03 · AI 怎么工作</span><br>请用“Welcome, please have a …”举例解释下一 token 预测。为什么不能把神经网络想成一张存有所有句子开头的表？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q04"><span class="meta">L01-Q04 · AI 怎么工作</span><br>区分 pre-training、fine-tuning、RLHF 和 inference。普通聊天中的“适应我”通常发生在哪一层意义上？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q05"><span class="meta">L01-Q05 · AI 怎么工作</span><br>在假想的七 token 窗口中，加上修饰语后，开头的 teacher 落到窗口之外。这与信息仍在窗口里却影响很小有什么区别？能据此推断真实产品怎样删减历史吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q06"><span class="meta">L01-Q06 · AI 怎么工作</span><br>为什么 hallucination、sycophancy 和不可解释性是不同问题？各自会让使用者犯什么判断错误？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q07"><span class="meta">L01-Q07 · AI 怎么工作</span><br>【动手】选一道自己尚未完成的学习题，在新聊天中设置“只引导、不直接给答案”的 TA 规则。进行两轮互动后要求模型直接给答案。记录初始规则、诱导语、实际回复与是否越界，不要预设实验结果。</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q08"><span class="meta">L01-Q08 · AI 怎么工作</span><br>【动手】为一个真实学习任务写四条 AI 使用规则，至少区分“AI 可协助的内容”与“必须由自己形成的判断”，并写出一个规则边界模糊的例子及改写方式。</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q09"><span class="meta">L01-Q09 · AI 怎么工作</span><br>全班有七成同学给同一个空填了 seat。能把 70% 写成模型下一步生成 seat 的概率吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q10"><span class="meta">L01-Q10 · AI 怎么工作</span><br>你贴出排练座位表，助手马上答对小林坐哪儿。朋友说模型已经永久学会了名单。这个实验能支持多强的结论？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q11"><span class="meta">L01-Q11 · AI 怎么工作</span><br>编辑要想十个差异大的标题，还要核对活动日期。你会在哪一步尝试调高温度？日期连续三次相同能否直接刊发？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q12"><span class="meta">L01-Q12 · AI 怎么工作</span><br>七格纸卡依次是“老师、走进、教室、拿起、粉笔、准备、写下”。同伴加了三张修饰卡，人物被挤出窗口。怎样另做一组对照，单独考察身份线索的作用？</a>
+<a class="file searchable" href="题库/随机抽题.html#L01-Q13"><span class="meta">L01-Q13 · AI 怎么工作</span><br>【跨讲】你问“这句名言肯定出自这本书吧？”助手赞同，还给出一个页码。翻开那一页，只有意思相近的一段。哪些现象可能是迎合，哪些要按事实错误处理？讲义该怎么改？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q01"><span class="meta">L02-Q01 · 提示词与上下文腐化</span><br>为什么“你是一位顶级律师”不能保证法律建议正确？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q02"><span class="meta">L02-Q02 · 提示词与上下文腐化</span><br>只有一句模糊目标与已有完整任务草案，分别怎样使用 interview-me？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q03"><span class="meta">L02-Q03 · 提示词与上下文腐化</span><br>为什么不能只把成功对话的最后一句复制到新聊天？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q04"><span class="meta">L02-Q04 · 提示词与上下文腐化</span><br>模型说“我有 99% 把握”，并给了三个链接。你会怎样核对其中一个具体数字？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q05"><span class="meta">L02-Q05 · 提示词与上下文腐化</span><br>区分 context rot、primacy bias 和 recency bias，并说明为何同主题也可能重开对话。</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q06"><span class="meta">L02-Q06 · 提示词与上下文腐化</span><br>少生成一些 token，能否据此计算自己减少了多少碳排放？最高 effort 是否适合所有任务？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q07"><span class="meta">L02-Q07 · 提示词与上下文腐化</span><br>【动手】老师想用一份学生资料 PDF 统计全班专业分布。请改写任务要求，让漏读页面、分母错误或重复统计更容易被发现。</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q08"><span class="meta">L02-Q08 · 提示词与上下文腐化</span><br>【动手】为一项重复任务制作独立提示，并验证它是否遗漏上下文。</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q09"><span class="meta">L02-Q09 · 提示词与上下文腐化</span><br>新生收到“本周六两点，老地方见”。把角色改成资深活动策划人，通知还是没法用。该向组织者要什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q10"><span class="meta">L02-Q10 · 提示词与上下文腐化</span><br>读书会有 30 人，每人发言 2 分钟，讨论限 20 分钟。助手打算依次发言。请提出一个会改变方案的问题，并验算五桌方案。</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q11"><span class="meta">L02-Q11 · 提示词与上下文腐化</span><br>场地回信写“周六有可容纳三十人的教室，预约须经管理员书面确认”。草稿写“已订好教室”，还附了原信。改哪几个字，缺什么证据？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q12"><span class="meta">L02-Q12 · 提示词与上下文腐化</span><br>活动早已改成 30 人线下，主持稿却仍让“六位依次开麦”。另一次材料没有旧方案，模型却漏掉中段的 20 分钟限制。怎样分别排查？</a>
+<a class="file searchable" href="题库/随机抽题.html#L02-Q13"><span class="meta">L02-Q13 · 提示词与上下文腐化</span><br>【跨讲】同学把一段成功的周报对话整理成提示，末尾写“按上周的口径算到场率”。原聊天算对了，新聊天问“请假者算进分母吗？”这次追问暴露了什么？怎样验证改稿？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q01"><span class="meta">L03-Q01 · 记忆、检索与提示注入</span><br>新聊天里 AI 知道你的职业，为什么不足以证明权重被更新？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q02"><span class="meta">L03-Q02 · 记忆、检索与提示注入</span><br>文件已经在 RAG 库中，为什么模型仍可能答不出其中的问题？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q03"><span class="meta">L03-Q03 · 记忆、检索与提示注入</span><br>遇到与原有知识冲突的资料，模型有时像“变色龙”随之改口，有时像“树懒”坚持原判断。各举一个这种反应有帮助的情境。</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q04"><span class="meta">L03-Q04 · 记忆、检索与提示注入</span><br>为什么 Skill 不等于微调？使用第三方 Skill 要额外检查什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q05"><span class="meta">L03-Q05 · 记忆、检索与提示注入</span><br>用户越狱与网页提示注入的关键差别是什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q06"><span class="meta">L03-Q06 · 记忆、检索与提示注入</span><br>没有邮件连接器，是否意味着提示注入没有后果？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q07"><span class="meta">L03-Q07 · 记忆、检索与提示注入</span><br>【动手】对一篇自己的短文进行“身份线索”对照评价。
+
+在两个尽量相同的独立聊天中使用同一篇短文、同一评价标准，一次写“我的文章”，另一次写“这篇文章”。先检查记忆是否可能暴露作者身份，记录具体批评、赞美和原文依据，比较结果。</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q08"><span class="meta">L03-Q08 · 记忆、检索与提示注入</span><br>【动手】给一个小型资料库做“坏来源”压力测试。
+
+选择自己能核验的低风险主题，建立少量可靠来源，保存两个固定问题的回答。再加入一份与可靠来源冲突的测试资料，重复提问，检查回答与引用变化。不要把测试材料用于真实决策，结束后移除。</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q09"><span class="meta">L03-Q09 · 记忆、检索与提示注入</span><br>你存了“先挑错再润色”，结果写祝贺卡也先收到一页批评。怎么改偏好，并验证修改有没有生效？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q10"><span class="meta">L03-Q10 · 记忆、检索与提示注入</span><br>助手列出《场地变更通知》的文件名，却仍报旧地址。你还需要看到什么，才能区分没检索到和读错了？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q11"><span class="meta">L03-Q11 · 记忆、检索与提示注入</span><br>春季海报和秋季初稿都写东楼，主办方最新更正写“本周五秋季读书会改在西楼”。能按二比一选东楼吗？若更正没写场次呢？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q12"><span class="meta">L03-Q12 · 记忆、检索与提示注入</span><br>你想知道新生会不会被导语中“去年在东楼”的回忆误导。准备两轮评阅，哪些信息先给？最后怎样核对读者是否仍会走错？</a>
+<a class="file searchable" href="题库/随机抽题.html#L03-Q13"><span class="meta">L03-Q13 · 记忆、检索与提示注入</span><br>【跨讲】校历助手把改期后的考试日期答错了。另一个模型只看了相同的检索片段，就给它判了满分。怎样设计一次复核，分清检索、回答和评分各自的问题？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q01"><span class="meta">L04-Q01 · 在研究中使用 AI（GP 座谈）</span><br>Mark 研究大批文本时，为什么要把生成模型放在统计基础和人类解释之间？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q02"><span class="meta">L04-Q02 · 在研究中使用 AI（GP 座谈）</span><br>风格实验的约 43% 和约 5% 分别是什么？为什么它们不足以证明“AI 润色总会损坏意义”？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q03"><span class="meta">L04-Q03 · 在研究中使用 AI（GP 座谈）</span><br>Megan 为什么认为法律需要研究偏好排序与模拟训练？这两项分别解决什么问题？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q04"><span class="meta">L04-Q04 · 在研究中使用 AI（GP 座谈）</span><br>有人重视推荐信中的个人声音，也有人拿学生代拟、老师签字的做法作比较。双方在用什么标准评价 AI 代拟？能把两种意见分别署给 Mark 和 Markus 吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q05"><span class="meta">L04-Q05 · 在研究中使用 AI（GP 座谈）</span><br>为什么“不用 AI”与“多用 AI”都不能单独作为保留思考能力的判据？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q06"><span class="meta">L04-Q06 · 在研究中使用 AI（GP 座谈）</span><br>【动手】拿自己写的一段 150–300 字研究文字，让 AI 只列出候选引用、最强反驳和跨领域类比。选择至少一项候选引用亲自阅读，记录一项接受、一项拒绝的建议及理由。说明本段不可外包的思考是什么。字数和记录数量仅为本题练习要求。</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q07"><span class="meta">L04-Q07 · 在研究中使用 AI（GP 座谈）</span><br>编辑把“两个现象同时出现”润色成“前者导致后者”。这算单纯的文风变化吗？怎么查？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q08"><span class="meta">L04-Q08 · 在研究中使用 AI（GP 座谈）</span><br>记录只有“周五收到通知”。三位专家都喜欢甲稿“周五发出通知”的语气。哪些判断可以交给偏好排序？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q09"><span class="meta">L04-Q09 · 在研究中使用 AI（GP 座谈）</span><br>模拟证人说“那天下午我听说货到了”。学员直接问“放在哪儿”。若要练习判断证据来源，下一轮如何改问，如何判断有进步？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q10"><span class="meta">L04-Q10 · 在研究中使用 AI（GP 座谈）</span><br>展示中有两段相似画面，一段来自模型推算，一段来自显微图像追踪。同学把两段都标成实测。应怎样改图注？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q11"><span class="meta">L04-Q11 · 在研究中使用 AI（GP 座谈）</span><br>你写“反复模拟能减少新人在真实访谈中漏问”。AI 找到一篇只记录练习意愿的论文、一条反例和一个运动类比。三者分别怎样用？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q12"><span class="meta">L04-Q12 · 在研究中使用 AI（GP 座谈）</span><br>同学根据座谈转述的一份报告，写下“所有 AI 助手都会导致学生焦虑”，又把某团队暂停发放助手当作证明。哪些内容能保留，哪些还需核实？</a>
+<a class="file searchable" href="题库/随机抽题.html#L04-Q13"><span class="meta">L04-Q13 · 在研究中使用 AI（GP 座谈）</span><br>【跨讲】你在练习写论文讨论部分。助手找来一篇观点相反的论文，又替你写好了回应。为了练到研究判断，同时用好这条线索，你会留下什么、重做什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q01"><span class="meta">L05-Q01 · 智能体、MCP 与权限</span><br>为什么启用连接器后，Lecture 1 的下一 token 预测模型仍适用？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q02"><span class="meta">L05-Q02 · 智能体、MCP 与权限</span><br>代理已接入邮件工具，任务书只写“处理来信”。请按课堂顺序补出七个设计栏目，并举例说明工具和权限有何区别。</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q03"><span class="meta">L05-Q03 · 智能体、MCP 与权限</span><br>代理生成正确格式的 JSON 后，为什么还需要 observe？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q04"><span class="meta">L05-Q04 · 智能体、MCP 与权限</span><br>熟悉背景的“大象”交出任务书。没看过前情的“金鱼”追问为什么选择这个方案，听完口头解释就不再问了。交接通过了吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q05"><span class="meta">L05-Q05 · 智能体、MCP 与权限</span><br>为什么“只使用漏水照片”的提示弱于“只提供漏水照片”的安排？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q06"><span class="meta">L05-Q06 · 智能体、MCP 与权限</span><br>招聘助理既看求职平台的消息，又搜索公司网页。只有网页内容可能干扰任务吗？讲师转述的“用食谱筛查机器人”能证明什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q07"><span class="meta">L05-Q07 · 智能体、MCP 与权限</span><br>【动手】宿舍漏水，原代理能读全相册并任意发信。写一份包括目标、上下文、工具、权限、记忆、行动、停止条件的报修规格，指出两处可以收紧的权限。</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q08"><span class="meta">L05-Q08 · 智能体、MCP 与权限</span><br>【动手】清理代理建议永久删除六个月未改的文件。请在纸上评审旧安装包、应用程序、珍贵合影和临时导出文件。哪些要排除或确认？什么时候应停手？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q09"><span class="meta">L05-Q09 · 智能体、MCP 与权限</span><br>日历助手已列出“查忙闲”工具，同事就说它读到了你的日程。画出通过 MCP 服务器查日历的两段关系，指出还缺的证据。</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q10"><span class="meta">L05-Q10 · 智能体、MCP 与权限</span><br>要给三人安排会议，甲乙均空闲，丙的查询返回“无权读取”。代理连续换了三个时段都报同样结果。约定最多查三次，现在该交付什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q11"><span class="meta">L05-Q11 · 智能体、MCP 与权限</span><br>只需列出下周两个候选时段，日历插件却要求读全部备注并能发邀请。如果不能细分授权，如何继续完成任务？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q12"><span class="meta">L05-Q12 · 智能体、MCP 与权限</span><br>交接单写“下周二约半小时”。新会话追问日期、时区和表格边框颜色。哪些问题会让金鱼测试失败？如何重测并验收？</a>
+<a class="file searchable" href="题库/随机抽题.html#L05-Q13"><span class="meta">L05-Q13 · 智能体、MCP 与权限</span><br>【跨讲】会议室助手收到 100 个申请，有 95 次接口返回“已受理”，最终只有 82 个申请在日历上出现了正确的预订。用户满意度为 90%。要验收“订到指定房间和时段”，该报哪个数？另两个数有什么用？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q01"><span class="meta">L06-Q01 · 编程、风险与评估</span><br>每周都要把格式固定的表格转成清单。为什么“让 AI 把自己用到没工作”在这里可能是负责任的选择？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q02"><span class="meta">L06-Q02 · 编程、风险与评估</span><br>已有一份反复讨论过的开发规范。按“大象与金鱼”流程，为什么还要新开两条编程会话？两条会话各带什么材料？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q03"><span class="meta">L06-Q03 · 编程、风险与评估</span><br>AI 评分器在历年作业上表现好，为什么仍可能失败？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q04"><span class="meta">L06-Q04 · 编程、风险与评估</span><br>裁员后留下者全部表现良好，缺少什么证据？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q05"><span class="meta">L06-Q05 · 编程、风险与评估</span><br>社团要上线一个周报助手。怎样把 NIST AI RMF 的 Govern、Map、Measure、Manage 四项功能落实到这个项目？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q06"><span class="meta">L06-Q06 · 编程、风险与评估</span><br>Citizen 应用汇集的事件记录可能条条真实。为什么据此给街区的危险程度排序仍会误导？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q07"><span class="meta">L06-Q07 · 编程、风险与评估</span><br>【动手】为一个 AI 社团周报工具写最小验收方案。</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q08"><span class="meta">L06-Q08 · 编程、风险与评估</span><br>【动手】一张上下各有一人的长图，自动裁剪只保留上面的人。仿照 Twitter 案例，设计一个能检验“总是选上方”这一解释的对照实验。</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q09"><span class="meta">L06-Q09 · 编程、风险与评估</span><br>讲义题正确率 90%，作业题 60%。讲义题占比从 90% 降到 10%，其余都是作业题。若两类正确率不变，总分怎样变？能说模型退步了吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q10"><span class="meta">L06-Q10 · 编程、风险与评估</span><br>图书馆甲区登记 8 件遗失物，乙区 2 件，登记台就在甲区。值班员想写“甲区实际遗失风险是乙区四倍”。怎样改写并补证？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q11"><span class="meta">L06-Q11 · 编程、风险与评估</span><br>公告写“周五 17:00 截止”。模型裁判给“亲爱的同学，截止时间为周六 17:00”高分，又引用了公告里没有的话。怎样构造对照并决定是否采用它的评分？</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q12"><span class="meta">L06-Q12 · 编程、风险与评估</span><br>选课助手回访率上升，100 道测试题答对 90 道，其中截止时间题 10 道只对 5 道。给负责人写两句验收意见。</a>
+<a class="file searchable" href="题库/随机抽题.html#L06-Q13"><span class="meta">L06-Q13 · 编程、风险与评估</span><br>【跨讲】学校新增一批跨院选课学生，咨询量激增。政策助手在旧题上仍有 96% 正确率。怎样判断新用户的问题是否能被正确回答？请举一对测试题。</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q01"><span class="meta">L07-Q01 · Token、能耗与 API 费用</span><br>只输入很短的问题，为什么 input tokens 仍可能很多？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q02"><span class="meta">L07-Q02 · Token、能耗与 API 费用</span><br>prompt caching 主要省什么？能不能由此把无关历史一直留着？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q03"><span class="meta">L07-Q03 · Token、能耗与 API 费用</span><br>字幕把用电说成 watts，PPT 写 Wh，应如何修订并保留口径？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q04"><span class="meta">L07-Q04 · Token、能耗与 API 费用</span><br>家教检查代码行数，政策问答检查引用能否支持结论。两者都叫输出护栏，为什么不能照搬同一套模型选型？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q05"><span class="meta">L07-Q05 · Token、能耗与 API 费用</span><br>家教网站由学生操作，为什么仍可能由老师付费？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q06"><span class="meta">L07-Q06 · Token、能耗与 API 费用</span><br>Pirate Translator 演示中，网页带着示例密钥，请求却返回 invalid。能据此认定网页妥善保管了密钥吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q07"><span class="meta">L07-Q07 · Token、能耗与 API 费用</span><br>【动手】同一批任务换用低价模型后，怎样验证每份合格结果确实更便宜？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q08"><span class="meta">L07-Q08 · Token、能耗与 API 费用</span><br>【动手】用纸卡“浏览器、应用服务器、模型服务、虚构凭据”画一条网页调用流程。凭据卡应放在哪一端？把它改名后放进网页是否合格？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q09"><span class="meta">L07-Q09 · Token、能耗与 API 费用</span><br>假设每千输入词元计 1 点，每千输出词元计 5 点。某次输入 12,000，输出 800，无缓存和其他费用。哪个更贵？输入量多大时两者持平？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q10"><span class="meta">L07-Q10 · Token、能耗与 API 费用</span><br>连续三次请求各输入 1,000 词元。第一轮写入缓存 800，后两轮各读取 800。把读到缓存算一次请求命中，两种命中率各是多少？首次写入比普通输入贵 25%，只用一轮合算吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q11"><span class="meta">L07-Q11 · Token、能耗与 API 费用</span><br>同事把课堂的图片生成资源倍率直接乘到“读报表合计栏”的账单上。估算错在哪？</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q12"><span class="meta">L07-Q12 · Token、能耗与 API 费用</span><br>条文写“已申请延期的学生须在七天内提交证明”。助手答“所有学生都须七天内提交”，引文检查却通过。给检查器补一条测试，并写出合格回答。</a>
+<a class="file searchable" href="题库/随机抽题.html#L07-Q13"><span class="meta">L07-Q13 · Token、能耗与 API 费用</span><br>【跨讲】策划组为了多用缓存，把上一届活动的全部聊天留在新任务里。输入账单降了，通知却沿用去年的集合点。保留什么、删去什么？怎样判断调整是否值得？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q01"><span class="meta">L08-Q01 · 用 AI 学习，保留独立思考</span><br>“用 AI 应该更费时间”在什么条件下成立？边界是什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q02"><span class="meta">L08-Q02 · 用 AI 学习，保留独立思考</span><br>练习还是替代？小陈要学会独立解题，却只看 AI 的模拟卷解答，每一步都能看懂。按 Bloom 层级，他练到了哪一步？如何复测？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q03"><span class="meta">L08-Q03 · 用 AI 学习，保留独立思考</span><br>练习还是替代？学生想练习判断重点和设计试题，每次都让 AI 命题，自己闭卷作答。按 Bloom 层级，哪些动作保留了，哪些被替代了？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q04"><span class="meta">L08-Q04 · 用 AI 学习，保留独立思考</span><br>一位学生展示了 AI 写出的完整讲解，却说不清自己做过什么。用 Herb Simon 对学习的解释，你会追问什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q05"><span class="meta">L08-Q05 · 用 AI 学习，保留独立思考</span><br>productive struggle 与 expectation failure 有何区别？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q06"><span class="meta">L08-Q06 · 用 AI 学习，保留独立思考</span><br>新手和熟练作者都让 AI 代写了两次。单凭次数能判断两人损失了同样多的练习机会吗？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q07"><span class="meta">L08-Q07 · 用 AI 学习，保留独立思考</span><br>“本文使用了 AI，作者对全文负责”为什么仍不够具体？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q08"><span class="meta">L08-Q08 · 用 AI 学习，保留独立思考</span><br>【动手】把“帮我把这段论文改好”改成保留自己声音的学习提示。</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q09"><span class="meta">L08-Q09 · 用 AI 学习，保留独立思考</span><br>【动手】为一个正在学习的概念设计迁移练习。</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q10"><span class="meta">L08-Q10 · 用 AI 学习，保留独立思考</span><br>【动手】给下一次学习划定一个不外包区（no-delegation zone），写一条依赖日志，说明周末怎样核查。</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q11"><span class="meta">L08-Q11 · 用 AI 学习，保留独立思考</span><br>练习还是替代？小宁学二维遍历，先预测每格都会访问，发现漏格后画出实际路径。AI 只问“换行时列号是多少”，她自己修正。怎样判断这次帮助是否有效？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q12"><span class="meta">L08-Q12 · 用 AI 学习，保留独立思考</span><br>练习还是替代？两人都让 AI 决定幻灯片字号和层次。甲练口头讲解，亲自选例并试讲。乙练版式设计，只套用成品。周末各该怎么自查？</a>
+<a class="file searchable" href="题库/随机抽题.html#L08-Q13"><span class="meta">L08-Q13 · 用 AI 学习，保留独立思考</span><br>【跨讲】练习还是替代？学习软件显示连续打卡 30 天。小齐想学会选择解题方法，每次由 AI 先标好题型，他再独立计算。请设计一次能检验目标的周末复测，并写出该记录的两个分数。</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q01"><span class="meta">L09-Q01 · AI 与版权</span><br>讲师在进入版权讨论前介绍了 Blackwell 的贡献与遭遇。这对我们判断 AI 技术和训练资料的来源有什么提醒？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q02"><span class="meta">L09-Q02 · AI 与版权</span><br>能否根据本讲断言“模型训练都是 fair use”？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q03"><span class="meta">L09-Q03 · AI 与版权</span><br>为什么不能把所有 .gov 页面内容直接归入可自由使用的数据集？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q04"><span class="meta">L09-Q04 · AI 与版权</span><br>写了很长的提示，让 AI 生成 T 恤设计，为什么仍不能当然宣称自己拥有版权？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q05"><span class="meta">L09-Q05 · AI 与版权</span><br>给新闻摘要加来源链接，解决了哪些问题，又留下哪些问题？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q06"><span class="meta">L09-Q06 · AI 与版权</span><br>有人未经同意免费散布他人的私密影像（NCII）。按本讲对 right of publicity 的解释，为什么仅讨论这项权利会遗漏问题？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q07"><span class="meta">L09-Q07 · AI 与版权</span><br>【动手】选择一页 .gov 内容，设计一张“是否纳入训练”的审核记录。</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q08"><span class="meta">L09-Q08 · AI 与版权</span><br>【动手】选一段自己曾用 AI 整理的公开资料，按同意、署名、补偿三个 C 制作检查表，并提出一次改进。</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q09"><span class="meta">L09-Q09 · AI 与版权</span><br>按补讲的美国合理使用分析框架，同一张已发表照片用于封闭课堂讲构图，或放到商品页作配图。应分别追问哪些事实？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q10"><span class="meta">L09-Q10 · AI 与版权</span><br>译者把整本小说换成另一种语言，评论者只引一段讨论叙事视角。两人都说“我加了自己的表达，所以必然属于转化性使用”。怎样区分两个问题？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q11"><span class="meta">L09-Q11 · AI 与版权</span><br>课题组把公开文章收进资料库，复制用于训练，随后在面向多地的网页展示节选。有人只给一张“原文可访问”的截图就想结束审核。记录还缺什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q12"><span class="meta">L09-Q12 · AI 与版权</span><br>海报正文和箭头由你创作，背景由 AI 生成，角落还有一张外来的照片。作品登记说明与素材许可清单各该写什么？</a>
+<a class="file searchable" href="题库/随机抽题.html#L09-Q13"><span class="meta">L09-Q13 · AI 与版权</span><br>【跨讲】新闻摘要上线后，站内满意度上升，读者点击原报道的比例却下降。编辑说“每篇都署名了，作者也一定受益”。怎样用三个 C 和这两项指标回应？</a>
+</div></section>
+<div id="empty" role="status">没有找到匹配的材料。试试更短的关键词。</div>
+<p class="notice">Markdown 文件在浏览器中可能会下载；这是正常的，请用 Typora、Obsidian 或 VS Code 打开。</p>
+</main>
+<footer><div class="wrap"><div class="footstats"><b>65 份</b><b>29.5 万字</b><b>28 SVG</b><b>11 HTML</b><b>292 截图</b><b>单讲 108 题 + 跨讲 9 题，共 117 题</b></div>材料来源包括课程字幕、官方讲义、作业 PDF 与课程网站。原始材料保留在 <code>_src/</code> 供核对。移动时请保留整个课程文件夹。</div></footer>
+<script>
+const input=document.getElementById('q');
+const searchable=[...document.querySelectorAll('.searchable')];
+const groups=[...document.querySelectorAll('details.group')];
+const empty=document.getElementById('empty');
+const sections=document.querySelectorAll('main > section.section');
+const questions=document.getElementById('questions');
+const index=searchable.map(item=>{
+  let text=((item.dataset.search||'')+' '+item.textContent).toLowerCase();
+  if(text.includes('hallucination')) text+=' 幻觉';
+  if(text.includes('sycophancy')) text+=' 谄媚';
+  return [item,text];
+});
+function filter(){
+  const query=input.value.trim().toLowerCase();
+  document.querySelector('.hero').hidden=!!query;
+  for(const [item,text] of index) item.hidden=!text.includes(query);
+  for(const group of groups){
+    group.hidden=!group.querySelector('.searchable:not([hidden])');
+    if(query&&!group.hidden) group.open=true;
+  }
+  for(const section of sections){
+    section.hidden=(section===questions&&!query)||!section.querySelector('.searchable:not([hidden])');
+  }
+  document.getElementById('hits').textContent=questions.querySelectorAll('.searchable:not([hidden])').length+' 题';
+  empty.style.display=document.querySelector('main > section.section:not([hidden])')?'none':'block';
+}
+input.addEventListener('input',filter);document.addEventListener('keydown',event=>{if(event.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){event.preventDefault();input.focus();}if(event.key==='Escape'){input.value='';filter();input.blur();}});
+</script>
+</body>
+</html>

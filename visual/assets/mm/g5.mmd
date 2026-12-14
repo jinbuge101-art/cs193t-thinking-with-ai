@@ -1,0 +1,30 @@
+graph TD
+    A0[Agent 委派说明] --> A1[Goal 目标]
+    A1 --> A2[Context 上下文]
+    A2 --> A3[Tools 工具]
+    A3 --> A4[Permissions 权限]
+    A4 --> A5[Memory 记忆]
+    A5 --> A6[Actions 动作]
+    A6 --> A7[Stopping conditions 停止条件]
+    A7 --> L0[分析 Analyze]
+    L0 --> L1[行动 Act · 生成工具请求]
+    L1 --> L2[观察 Observe · 接收工具结果]
+    L2 --> L0
+    L2 --> H0[人工检查点 · 批准、修改或停止]
+    H0 --> A7
+    U1[消息与任务书] -.->|可能夹带提示注入| A2
+    U2[网页与检索片段] -.->|可能夹带提示注入| A2
+    U3[工具返回值] -.->|可能夹带提示注入| L2
+    U4[跨次记忆与技能指令] -.->|可能夹带提示注入| A5
+    A4 --> P0[最小权限 · 只读、草稿、限定对象、逐步批准]
+    P0 --> P1[缩小错误的可达范围]
+    L0 -.-> Q0[检查 · 外部文字是资料还是指令]
+    L1 -.-> Q1[检查 · 请求是否超出目标和权限]
+    L2 -.-> Q2[检查 · 结果是否真实支持下一步]
+    A7 -.-> Q3[检查 · 达成、失败或需要人决定时退出]
+    classDef core fill:#dcecff,stroke:#326393,color:#132f48
+    classDef risk fill:#ffd9d9,stroke:#a33a3a,color:#4a1717,stroke-dasharray:5 4
+    classDef human fill:#fff2bf,stroke:#a17800,color:#4a3900
+    class A1,A2,A3,A4,A5,A6,A7,L0,L1,L2,P0,P1 core
+    class U1,U2,U3,U4,Q0,Q1,Q2,Q3 risk
+    class H0,A0 human

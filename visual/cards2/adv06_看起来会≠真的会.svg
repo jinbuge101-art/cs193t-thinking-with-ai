@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>从看懂答案到独立应用</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-weight="bold" font-size="20">进阶 06　/　学习科学　　BLOOM'S TAXONOMY</text>
+<text x="44" y="119" font-size="44" font-weight="bold">看懂了，换张白纸还会做吗？</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<path d="M99 184h215l32 32v198H99ZM454 184h215l32 32v198H454Z" fill="white"/>
+<path d="M314 184v32h32M669 184v32h32" fill="#abc8e1"/>
+<g text-anchor="middle" font-weight="bold"><text x="222" y="232" fill="#2b6cb0">对着例题</text><text x="577" y="232" fill="#2f855a">盖住答案</text></g>
+<path d="M130 267h174m-174 25h121m-121 25h166m-166 25h104" stroke="#abc8e1" stroke-width="10"/>
+<path d="M269 337l12 12 31-38" fill="none" stroke="#2b6cb0" stroke-width="6"/>
+<path d="M365 300h70l-16-16m16 16-16 16" fill="none" stroke="#2b6cb0" stroke-width="5"/>
+<path d="M501 329l63-63 14 14-63 63-21 7z" fill="#2f855a"/><path d="M501 329l14 14M552 278l14 14" stroke="white" stroke-width="3"/><path d="M520 349h140" stroke="#abc8e1" stroke-width="3"/>
+<g text-anchor="middle" font-size="22"><text x="222" y="390">每一步都眼熟</text><text x="577" y="390">换道题，自己写</text></g>
+<text x="44" y="488">在布鲁姆分类中，用自己的话解释和独立应用是两种表现。</text>
+<text x="44" y="528" fill="#c53030" font-weight="bold">想验收「应用」，就从空白开始写出新题的解法。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L08 · PPT 第7–8页　/　L08 · 27:27–29:02</text></svg>

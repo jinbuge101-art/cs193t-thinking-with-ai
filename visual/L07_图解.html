@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L07 · Token、能耗、选型与 API Key | Thinking with AI</title><style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--panel:#fff;--ink:#202422;--muted:#4d5856;--border:#d4dad3;--accent:#006751;--tint:#e8f4ed;--code:#f0f4f1}
+@media(prefers-color-scheme:dark){:root{--bg:#161b1a;--panel:#202826;--ink:#eef5ee;--muted:#b4c1ba;--border:#4a5952;--accent:#91dec0;--tint:#203b31;--code:#26322e}}
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:36px 30px 44px;font:17px/1.8 system-ui,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}h1,h2,h3{line-height:1.27;margin:0 0 .65em}h1{font-size:44px}h2{font-size:29px}h3{font-size:19px;margin-top:1em}p{margin:0 0 1em}a{color:var(--accent);text-underline-offset:4px}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{border-top:5px solid var(--accent);padding-top:26px}.eyebrow,.meta,figcaption,.jump,footer{font-size:14px;color:var(--muted)}.eyebrow{font-weight:750;color:var(--accent)}.lead{max-width:40em;font-size:20px}.toc{border-block:1px solid var(--border);padding:16px 0}.toc ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 36px;margin:0;padding-left:26px}section{padding:31px 0 25px;border-bottom:1px solid var(--border);scroll-margin-top:1rem}.num{color:var(--accent);display:inline-block;font-size:15px;vertical-align:middle;margin-right:12px}.study{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:start;gap:28px}.study.single{display:block}.shot{margin:0 0 16px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel);break-inside:avoid}.shot button{background:none;padding:0;border:0;cursor:zoom-in;display:block;width:100%}.shot button:focus-visible{outline-offset:-4px}.shot img{display:block;width:100%;height:auto}.shot figcaption{padding:9px 12px}.page{color:var(--accent);font-weight:750}.note{border-left:4px solid var(--accent);background:var(--tint);padding:10px 14px;margin:16px 0}.jump{margin:14px 0 0}.jump a{margin-right:12px;white-space:nowrap}.table{overflow:auto;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel)}th,td{border:1px solid var(--border);text-align:left;padding:8px 10px;vertical-align:top}thead th{background:var(--tint)}pre{padding:14px;background:var(--code);border:1px solid var(--border);overflow:auto;border-radius:6px;font-size:14px}code{font-family:ui-monospace,monospace}footer{padding-top:24px}.flow{margin:12px 0;font-weight:650}.dialog{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);width:max-content;max-width:96vw;max-height:96vh;color:var(--ink)}.dialog::backdrop{background:#101713dd}.dialog img{display:block;width:auto;max-width:calc(96vw - 24px);height:auto;max-height:calc(92dvh - 62px);object-fit:contain}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:8px}.bar button{border:1px solid var(--border);border-radius:6px;background:var(--panel);cursor:pointer;padding:0 10px;font-size:19px}.practice details{border-bottom:1px solid var(--border);padding:7px 0}.practice summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){body{padding:20px 16px 32px}h1{font-size:33px}h2{font-size:24px}.study{display:block}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.figures{margin-top:15px}}
+@media(max-width:410px){.toc ol{grid-template-columns:1fr}}
+@media print{ @page{margin:14mm} :root{color-scheme:light;--bg:white;--panel:white;--ink:black;--muted:#333;--border:#aaa;--accent:#235b49;--tint:#edf5ef;--code:#eee}body{max-width:none;padding:0;font-size:11pt}header{padding-top:12px}.dialog,.top{display:none!important}.study{display:block}h2,h3{break-after:avoid}.shot{max-width:154mm;margin:0 auto 10px}.shot figcaption{font-size:10pt}.table{overflow:visible}tr,.note,pre{break-inside:avoid}a{color:inherit}.practice{display:none} }
+</style></head><body id="top"><header><p class="eyebrow">THINKING WITH AI / L07</p><h1>Token、能耗、选型与 API Key</h1><p class="lead">把 token、等待时间、环境资源与付款责任一起计入成本，按任务难度选择模型，并把 API key 留在公众无法读取的地方。</p><p class="meta">课程时长 49:00 · <a href="https://www.youtube.com/watch?v=l07K2cdLofM" target="_blank" rel="noopener">完整课堂视频 ↗</a></p><nav class="toc" aria-label="本讲目录"><ol><li><a href="#s1">读懂一次会话的用量</a></li><li><a href="#s2">输入、输出与缓存</a></li><li><a href="#s3">电、水和排放</a></li><li><a href="#s4">按节点任务选择模型</a></li><li><a href="#s5">付款责任与凭据边界</a></li></ol></nav></header><main><section id="s1"><h2><span class="num">01</span>读懂一次会话的用量</h2><div class="study"><div><ul>
+<li>报告里的时间不全是 GPU 纯计算时间，也不能把会话开了多久直接当作模型工作多久。</li>
+</ul><aside class="note"><strong>易错点</strong>　API duration 统计累计响应等待，包含网络等开销。wall clock 统计会话实际经过时间。</aside></div><div class="figures"><figure class="shot"><button type="button" aria-label="放大PPT 第 5 页，Claude Code 的课堂用量报告" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 5 页，Claude Code 的课堂用量报告"></button><figcaption><span class="page">第 5 页</span> · Claude Code 的课堂用量报告（点击放大）<br>读书稿 2.2</figcaption></figure><h3>用量报告关键字段</h3><div class="table" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>报告字段</th>
+<th>课堂样本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会话总费用</td>
+<td>$28.88</td>
+</tr>
+<tr>
+<td>Total duration (API)</td>
+<td>58m 8s</td>
+</tr>
+<tr>
+<td>Total duration (wall)</td>
+<td>5h 57m 0s</td>
+</tr>
+<tr>
+<td>代码改动</td>
+<td>新增 2,797 行，删除 498 行</td>
+</tr>
+<tr>
+<td>当前会话用量</td>
+<td>6% used</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">Input</th>
+<th style="text-align: right;">Output</th>
+<th style="text-align: right;">Cache read</th>
+<th style="text-align: right;">Cache write</th>
+<th style="text-align: right;">金额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>claude-haiku-5-5</td>
+<td style="text-align: right;">1.2k</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">$0.0001</td>
+</tr>
+<tr>
+<td>claude-opus-5-5</td>
+<td style="text-align: right;">31.0k</td>
+<td style="text-align: right;">313.5k</td>
+<td style="text-align: right;">84.8m</td>
+<td style="text-align: right;">749.3k</td>
+<td style="text-align: right;">$28.88</td>
+</tr>
+</tbody>
+</table></div>
+<p>字段据《L07 · PPT 深挖》第 5–10 页核对。此表记录课堂样本的会话用量和费用。</p><figure class="shot"><button type="button" aria-label="放大PPT 第 6 页，API 时间累计了每一轮等待" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 6 页，API 时间累计了每一轮等待"></button><figcaption><span class="page">第 6 页</span> · API 时间累计了每一轮等待（点击放大）<br>读书稿 2.2</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 7 页，挂钟时间包含阅读、思考与停顿" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 7 页，挂钟时间包含阅读、思考与停顿"></button><figcaption><span class="page">第 7 页</span> · 挂钟时间包含阅读、思考与停顿（点击放大）<br>读书稿 2.2</figcaption></figure></div></div><p class="jump">回视频看这里　<a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=154s" target="_blank" rel="noopener">02:34 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=238s" target="_blank" rel="noopener">03:58 ↗</a></p></section><section id="s2"><h2><span class="num">02</span>输入、输出与缓存</h2><div class="study"><div><ul>
+<li>
+<p>输入含用户文字、system prompt、设置及工具连接说明；输出含最终回复，也可能含 reasoning/thinking 所生成的 token。</p>
+</li>
+<li>
+<p>多轮请求中，system prompt、设置等常保持相同。缓存保存与这些重复内容有关的预计算结果，避免每次从头处理。讲师以 attention 的矩阵计算解释其来源。</p>
+</li>
+<li>
+<p>缓存仍对应输入使用，但读取可更便宜；它不是把整个对话删除，也不是保证回答可以直接复用。</p>
+</li>
+<li>
+<p>示例报告把 Skills/plugins 的 listing footprint 单列出来；示例中相关注入占 225 tokens，并随每次 prompt 带入。</p>
+</li>
+<li>安装或启用能力不等于零成本待命。只要其说明已经注入，即使本次没执行该 Skill，也有输入负担；不能把该示例扩大为所有宿主总会加载所有 Skill 全文。</li>
+</ul><aside class="note"><strong>易错点</strong>　读取缓存可以更便宜，已注入的说明仍占上下文。</aside></div><div class="figures"><figure class="shot"><button type="button" aria-label="放大PPT 第 8 页，系统提示、历史和连接器说明也可能进入输入" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 8 页，系统提示、历史和连接器说明也可能进入输入"></button><figcaption><span class="page">第 8 页</span> · 系统提示、历史和连接器说明也可能进入输入（点击放大）<br>读书稿 2.3</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 9 页，模型生成的中间内容也可能进入输出计量" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 9 页，模型生成的中间内容也可能进入输出计量"></button><figcaption><span class="page">第 9 页</span> · 模型生成的中间内容也可能进入输出计量（点击放大）<br>读书稿 2.3</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 10 页，报告分别记录缓存读与写" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 10 页，报告分别记录缓存读与写"></button><figcaption><span class="page">第 10 页</span> · 报告分别记录缓存读与写（点击放大）<br>读书稿 2.4</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 11 页，用注意力示意解释可复用的计算" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 11 页，用注意力示意解释可复用的计算"></button><figcaption><span class="page">第 11 页</span> · 用注意力示意解释可复用的计算（点击放大）<br>读书稿 2.4</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 12 页，已注入的 Skill 清单仍占上下文" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 12 页，已注入的 Skill 清单仍占上下文"></button><figcaption><span class="page">第 12 页</span> · 已注入的 Skill 清单仍占上下文（点击放大）<br>读书稿 2.5</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 14 页，课堂报告建议按任务清理上下文并检查配置" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 14 页，课堂报告建议按任务清理上下文并检查配置"></button><figcaption><span class="page">第 14 页</span> · 课堂报告建议按任务清理上下文并检查配置（点击放大）<br>读书稿 §3</figcaption></figure></div></div><p class="jump">回视频看这里　<a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=301s" target="_blank" rel="noopener">05:01 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=393s" target="_blank" rel="noopener">06:33 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=607s" target="_blank" rel="noopener">10:07 ↗</a></p></section><section id="s3"><h2><span class="num">03</span>电、水和排放</h2><div class="study"><div><ul>
+<li>闭源模型的资源数据不充分公开，研究者常依赖供应商自报或可自行运行的开源模型进行估算。</li>
+<li>单个 prompt 没有脱离任务类型、模型和上下文的统一资源价格；一个“中位文本请求”不能代表所有请求。</li>
+</ul>
+<div class="table" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>字幕与PPT提供的材料</th>
+<th>讲师给出的数字或口径</th>
+<th>使用限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google 对 Gemini 的自报研究</td>
+<td>2025 年的 median text prompt [14:32]</td>
+<td>中位请求的具体复杂度不透明，不代表所有模型与年份</td>
+</tr>
+<tr>
+<td>用水</td>
+<td>0.26 milliliters，即 0.26 毫升 [15:17]</td>
+<td>单次请求的供应商自报口径，不宜推广为所有 AI 请求</td>
+</tr>
+<tr>
+<td>用电</td>
+<td><strong>0.24 Wh</strong>，PPT 第16页；[15:17]</td>
+<td>以 PPT 更正字幕的 “0.24 watts”：Wh 为能量，W 为功率，不可混用</td>
+</tr>
+<tr>
+<td>便于理解的类比</td>
+<td>约看电视九秒 [15:17]</td>
+<td>转述课堂类比，不据此自行反算用电量</td>
+</tr>
+<tr>
+<td>碳排放</td>
+<td><strong>0.03 g CO2e</strong>，PPT 第16页；[15:17]</td>
+<td>与上述 Google 2025 年中位文本请求同属供应商自报口径</td>
+</tr>
+<tr>
+<td>长上下文</td>
+<td><strong>约2.5 Wh / 10,000 输入 tokens；约40 Wh / 100,000 输入 tokens</strong>；Epoch AI，PPT 第16页；[18:20]</td>
+<td>是课堂引用的两个估算点，不是所有模型的通用能耗函数；输入增加10倍而所列能耗约16倍</td>
+</tr>
+</tbody>
+</table></div><aside class="note"><strong>易错点</strong>　图里的 Wh 是能量单位。案例数字与研究条件绑定，不能直接外推到所有请求。</aside></div><div class="figures"><figure class="shot"><button type="button" aria-label="放大PPT 第 16 页，课堂列出水、电和排放估算，阅读时保留测量口径" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 16 页，课堂列出水、电和排放估算，阅读时保留测量口径"></button><figcaption><span class="page">第 16 页</span> · 课堂列出水、电和排放估算，阅读时保留测量口径（点击放大）<br>读书稿 §4</figcaption></figure></div></div><p class="jump">回视频看这里　<a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=800s" target="_blank" rel="noopener">13:20 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=967s" target="_blank" rel="noopener">16:07 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=1100s" target="_blank" rel="noopener">18:20 ↗</a></p></section><section id="s4"><h2><span class="num">04</span>按节点任务选择模型</h2><div class="study"><div><p>Wayfinder 的流程是：学生问题 → 输入护栏 → 教学回复生成 → 输出护栏 → 学生。输入若明显要求代写作业，返回预写提示，鼓励改问概念；回复生成环节提供耐心解释、课程材料引用、类比或苏格拉底式引导；输出护栏发现越界则退回重写 [21:23–23:39]。</p>
+<p>讲师在比较案例时，把“不超过连续三行代码”作为家教输出护栏的客观标准 [28:15]。这种范围有限、歧义小的检查，有理由尝试更小、更便宜的模型；教学回复本身则需要兼顾准确性、语气与教学效果。输入护栏可以作为轻量分类候选，但字幕没有给它指定唯一型号；也不能声称“会数代码行”就能防住所有教学绕过行为。</p>
+<p>架构上的代价是反复生成与过滤。讲师提到实际测试中可能多次循环 [23:39]。<strong>实践延伸</strong>：记录拒绝原因和返工次数，设置循环停止条件或转人工；对于能够明确编码的格式规则，也可以先考虑确定性程序检查。这些是根据案例提出的改进，不是课堂宣布的既有实现。</p>
+<p>政策 chatbot 通过 RAG 检索员工与教职工手册，回答人体受试者研究合规、请假批准流程等问题 [25:54–26:42]。检索让模型有可引用的依据，但并不自动保证回答正确；护栏必须对照引用，确认文件真实且实际支持结论。</p>
+<p>这类审核的难点不是格式，而是适用范围、情境解释与证据一致性。讲师因此说审核者与生成者承担近乎同等的责任 [29:00]。用最便宜的模型机械审核一个复杂答案，可能只得到形式上的“安全层”。</p>
+<div class="table" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>比较维度</th>
+<th>AI 家教输出护栏</th>
+<th>政策问答输出护栏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>课堂强调的任务</td>
+<td>检查是否过度给出答案，举例为连续代码行限制</td>
+<td>核查引用及其对政策解释的支持</td>
+</tr>
+<tr>
+<td>判断难度</td>
+<td>所举规则明确、客观</td>
+<td>需要理解情境、语义和政策</td>
+</tr>
+<tr>
+<td>选型方向</td>
+<td>可以尝试小模型承担收窄的检查</td>
+<td>需要与生成任务相匹配的理解能力</td>
+</tr>
+<tr>
+<td>架构风险</td>
+<td>生成与检查循环增加等待</td>
+<td>引用看似真实却不支持结论</td>
+</tr>
+</tbody>
+</table></div>
+<p>案例没有给出完整定价表、测试得分或最终部署型号。可以学到选择方法，不能把课堂讨论补写成“实测某型号最优”。</p><p class="meta">第 20、22 页展示课堂候选型号，未列模型单价。用量报告里的美元金额对应单次会话。</p><aside class="note"><strong>易错点</strong>　代码行限制可以尝试小模型。政策解释审核需要对照证据理解语义。</aside></div><div class="figures"><figure class="shot"><button type="button" aria-label="放大PPT 第 18 页，串行步骤会累加响应延迟" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 18 页，串行步骤会累加响应延迟"></button><figcaption><span class="page">第 18 页</span> · 串行步骤会累加响应延迟（点击放大）<br>读书稿 §3</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 20 页，家教的三个节点与课堂候选模型" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 20 页，家教的三个节点与课堂候选模型"></button><figcaption><span class="page">第 20 页</span> · 家教的三个节点与课堂候选模型（点击放大）<br>读书稿 §6</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 22 页，政策问答的两个节点与课堂候选模型" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 22 页，政策问答的两个节点与课堂候选模型"></button><figcaption><span class="page">第 22 页</span> · 政策问答的两个节点与课堂候选模型（点击放大）<br>读书稿 §6</figcaption></figure></div></div><p class="jump">回视频看这里　<a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=1119s" target="_blank" rel="noopener">18:39 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=1267s" target="_blank" rel="noopener">21:07 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=1571s" target="_blank" rel="noopener">26:11 ↗</a></p></section><section id="s5"><h2><span class="num">05</span>付款责任与凭据边界</h2><div class="study"><div><p>API key 让程序获得服务访问身份，并把用量关联到相应账户。人登录聊天应用使用用户名、密码等身份机制；程序集成通过 API 接口使用凭据 [29:44–31:13]。key 不是模型本身，也不是让别人免费使用模型的魔法字符串。</p>
+<p>讲师在家教工具上选择自己提供 key、自己承担学生的使用费用，以保持平等可访问性。课堂提到课程起初有 550 位学生 [32:00]；另一种设计则要求每位学生提供自己的 key，由各人承担使用费用 [32:44–34:14]。</p>
+<p>演示请求确实尝试发往 Anthropic，但返回 key invalid，因为讲师专门用了假 key [37:21]。<strong>失败的请求仍能演示结构上的泄漏</strong>；它既不证明存在有效凭据，也不证明这种架构安全。</p>
+<p>课堂明确要求：像保护密码一样保护 key；检查 AI 生成的网站代码；不自信时让代码审查工具协助核对，确保 key 不在公众可见范围 [35:49]。</p>
+<p>以下为落地这些原则的<strong>实践延伸</strong>：</p>
+<ul>
+<li>将长期服务 key 保存在服务端秘密存储或服务端环境中，浏览器只访问自己的业务接口。</li>
+<li>检查实际交付给浏览器的 HTML、脚本和请求，不只检查本地源文件有没有写死 key。</li>
+<li>不把 key 放入仓库、公开日志或截图；演示使用明确的假值。</li>
+<li>为项目分离凭据，按服务支持的能力限制权限、调用频率和预算，并监测异常用量。</li>
+<li>服务端隐藏 key 后，仍要限制业务接口的滥用；否则攻击者虽拿不到 key，也可能借接口消耗额度。</li>
+<li>一旦确认泄漏，撤销旧 key、替换服务端凭据并检查历史用量；单纯删除网页中的字符串不会让已经复制的 key 失效。</li>
+</ul><h3>凭据泄漏的防守视角</h3><p class="flow">前端含密钥 → 浏览器收到密钥 → 付费权限超出预定使用范围</p><p class="meta">据读书稿 §5 整理。课堂使用无效的演示凭据。</p><aside class="note"><strong>易错点</strong>　发布前检查交付给浏览器的资源。确认泄漏后撤销旧 key，替换服务端凭据，并检查用量。</aside></div><div class="figures"><figure class="shot"><button type="button" aria-label="放大PPT 第 25 页，由谁提供 key，调用费用就归属谁的账户" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 25 页，由谁提供 key，调用费用就归属谁的账户"></button><figcaption><span class="page">第 25 页</span> · 由谁提供 key，调用费用就归属谁的账户（点击放大）<br>读书稿 §5</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 26 页，课堂说明公开网页代码中的密钥为何会泄漏" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 26 页，课堂说明公开网页代码中的密钥为何会泄漏"></button><figcaption><span class="page">第 26 页</span> · 课堂说明公开网页代码中的密钥为何会泄漏（点击放大）<br>读书稿 §5</figcaption></figure><figure class="shot"><button type="button" aria-label="放大PPT 第 27 页，Pirate Translator 的课堂演示界面" aria-haspopup="dialog"><img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 27 页，Pirate Translator 的课堂演示界面"></button><figcaption><span class="page">第 27 页</span> · Pirate Translator 的课堂演示界面（点击放大）<br>读书稿 §5</figcaption></figure></div></div><p class="jump">回视频看这里　<a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=1794s" target="_blank" rel="noopener">29:54 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=2083s" target="_blank" rel="noopener">34:43 ↗</a><a href="https://www.youtube.com/watch?v=l07K2cdLofM&amp;t=2205s" target="_blank" rel="noopener">36:45 ↗</a></p></section></main><footer>来源　Stanford CS193T 课堂课件，L07_Token_能耗_APIKey.md，同讲 PPT 深挖稿及截图。时间戳对应章节或字幕段落起点。 <a class="top" href="#top">回到目录 ↑</a></footer><dialog class="dialog" aria-label="课堂截图预览"><div class="bar"><span></span><form method="dialog"><button aria-label="关闭截图" autofocus>×</button></form></div><img alt=""></dialog><script>const dialog=document.querySelector('dialog'), preview=dialog.querySelector('img'), label=dialog.querySelector('span');
+document.querySelectorAll('.shot button').forEach(button=>button.addEventListener('click',()=>{const img=button.querySelector('img');preview.src=img.src;preview.alt=img.alt;label.textContent=button.closest('figure').querySelector('figcaption').textContent;dialog.showModal()}));
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});</script></body></html>

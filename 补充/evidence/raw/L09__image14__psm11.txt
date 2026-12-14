@@ -1,0 +1,121 @@
+NVIDIA Blackwell Ultra GPU
+
+x16 PCle
+
+High Bandwidth Interface
+
+SMs per GPU
+
+Tensor Cores*
+
+CPU Host Interface
+
+Die-to-Die
+
+Dense
+
+Py cyererpe ol aera
+
+GRAPHICS
+
+GRAPHICS
+
+GRAPHICS
+
+GRAPHICS
+
+PROCESSOR
+
+L2
+
+PROCESSOR
+
+PROCESSOR
+
+PROCESSOR
+
+CLUSTER
+
+CACHE
+
+CLUSTER
+
+CLUSTER
+
+CLUSTER
+
+NVLink v5
+
+(GPC)
+
+(GPC)
+
+(GPC)
+
+(GPC)
+
+NVLink-C2C
+
+to
+
+Coherent
+
+CPU-GPU Interface
+
+z
+
+NV
+
+nt :
+
+LINK
+
+C2C
+
+GRAPHICS
+
+GRAPHICS
+
+GRAPHICS
+
+GRAPHICS
+
+PROCESSOR
+
+L2
+
+PROCESSOR
+
+PROCESSOR
+
+L2
+
+PROCESSOR
+
+CLUSTER
+
+CACHE
+
+CLUSTER
+
+CLUSTER
+
+CACHE
+
+CLUSTER
+
+(GPC)
+
+(GPC)
+
+(GPC)
+
+(GPC)
+
+Confidential Computing
+
+HBM3E Memory
+
+(12-Hi Stacks, Up to
+
+)

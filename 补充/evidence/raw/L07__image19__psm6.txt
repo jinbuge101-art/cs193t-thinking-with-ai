@@ -1,0 +1,44 @@
+81
+
+82 try {
+
+83 // Send the user's text to the AI model
+
+84 const response = await fetch("https://api.anthropic.com/v1/messages", {
+85 method: "POST",
+
+86 headers: {
+
+87 “content-type": "“application/json",
+
+88 "x-api-key": API_KEY,
+
+89 “anthropic-version": "2026-10-21",
+
+90 “anthropic-dangerous-direct-browser-access": "true"
+91 }
+
+92 body: JSON.stringify({
+
+93 model: “claude-opus-5-5",
+
+94 max_tokens: 1024,
+
+95 messages: [
+
+96 {
+
+97 role: “user",
+
+98 content: "Translate this into pirate talk. Reply with only the translation:\n\n" + userText
+99 }
+
+100 i}
+
+101 })
+
+102 });
+
+103
+
+104 const data = await response.json();

@@ -1,0 +1,57 @@
+Settings Status Config [TEEPE stats
+
+Session
+
+Total cost: $28.88
+
+Total duration (API): 58m 8s
+
+Total duration (wall): 5h 57m Qs
+
+Total code changes: 2797 lines added, 498 lines removed
+
+Usage by model:
+claude-haiku-5-5: 1.2k input, 19 output, @ cache read, @ cache write ($0.0001)
+claude-opus-5-5: 31.@k input, 313.5k output, 84.8m cache read, 749.3k cache write ($28.88)
+
+Prompt cache (main): 255 requests - 99% of input tokens from cache - no misses - 1 expected rebuild (compaction or tool-result clearing) - warm (1h TTL, last
+
+activity 56m 53s ago)
+
+Plugin skill-listing footprint
+
+What each plugin's skill descriptions add to the system prompt (cached input after the first turn). Agents and MCP tools not yet counted.
+
+vercel 4 skills - ~225 tok/turn
+
+Total ~225 tok/turn
+
+Current session
+
+nnn 6% used
+
+Resets 8:50pm (America/Los_Angeles)
+
+What's contributing to your usage?
+
+Approximate - sessions on this machine only
+
+Last 24h - shares overlap
+
+94% Give "general-purpose" subagents a cheaper model
+
+76% Start fresh when you switch tasks - run /clear
+
+17% See what fills your context - run /context
+
+Skills % of usage
+
+/claude-api 2%
+
+/done-for-now 1%
+
+Subagents % of usage
+
+general-purpose 10%
+
+f to fix 1 of 3 - d to day - w to week

@@ -1,0 +1,105 @@
+54,<body>
+
+95
+
+96
+
+<div class="flag">EB</div>
+
+o7
+
+<hi>Pirate Translator</h1>
+
+58
+
+<p>Type somethin’ below and we'll turn it into proper pirate talk!</p>
+
+59
+
+60
+
+<!-- The box where the user types -->
+
+61
+
+<textarea id="userText" placeholder="Ahoy! Type yer input here."></textarea>
+
+62
+
+<br><br>
+
+64
+
+65
+
+<!-- The button that runs the translateToPirate() code below -->
+
+66
+
+<button onclick="translateToPirate()">Translate, Arrr!</button>
+
+67
+
+68
+
+<!-- The pirate translation shows up here -->
+
+69
+
+<p id="result"></p>
+
+70
+
+71
+
+72
+
+<script>
+
+// My Anthropic API key (needed so the website can talk to the AI)
+
+74
+
+const API_KEY = "sk-ant-api@3-FAKEkeyForClassDemo-NotReal-Arrr7Qx2LmP9vTz4wWn8K!
+
+75
+
+76
+
+async function translateToPirate() {
+
+77
+
+const userText = document. getElementById("“userText").value;
+
+78
+
+const result = document. getElementById("result");
+
+79
+
+&0
+
+result.textContent = "Translatin'... =";
+
+81
+
+try {
+
+Ov
+
+22°
+
+// Send the user's text to the AI model
+
+—
+
+const response
+
+—
+
+await fetch("https://api.anthropic.com/v1/messages"
+
+{
+
+method: "POST",

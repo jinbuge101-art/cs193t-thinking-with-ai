@@ -1,0 +1,7 @@
+@ Poll Everywhere
+Hello Piper
+The presenter has requested you check in to their preset
+location.
+Your participation may not be counted if you continue without checking in.
+Only share your location if you are currently near the presenter.
+Continue without check-in

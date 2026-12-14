@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>比较 RAG、微调和上下文</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-weight="bold" font-size="20">进阶 03　/　资料与记忆　　RAG · FINE-TUNING · CONTEXT</text>
+<text x="44" y="119" font-size="44" font-weight="bold">加资料、做微调，各改了什么？</text>
+<g fill="#e1effc"><rect x="44" y="158" width="226" height="282" rx="12"/><rect x="287" y="158" width="226" height="282" rx="12"/><rect x="530" y="158" width="226" height="282" rx="12"/></g>
+<g text-anchor="middle" font-weight="bold" fill="#2b6cb0" font-size="28"><text x="157" y="205">RAG</text><text x="400" y="205">微调</text><text x="643" y="205">上下文</text></g>
+<g stroke="#2b6cb0" stroke-width="4" fill="white" stroke-linecap="round">
+<path d="M97 236h78v69H97zM107 249h52m-52 14h39m-39 14h24"/><circle cx="174" cy="286" r="25"/><path d="M192 304l19 19" stroke-width="9"/>
+<path d="M347 248h106M347 278h106M347 308h106"/><g fill="#2f855a" stroke="white"><circle cx="374" cy="248" r="11"/><circle cx="432" cy="278" r="11"/><circle cx="393" cy="308" r="11"/></g>
+<rect x="582" y="238" width="122" height="83" rx="12"/><path d="M582 261h122M595 250h7M599 279h86m-86 22h59"/></g>
+<g text-anchor="middle" font-weight="bold"><text x="157" y="367">检索相关片段</text><text x="400" y="367">训练调整参数</text><text x="643" y="367">本轮可见内容</text></g>
+<g text-anchor="middle" font-size="21"><text x="157" y="407">从库里查通知</text><text x="400" y="407">用样例练风格</text><text x="643" y="407">放入问题和通知</text></g>
+<text x="44" y="488">RAG 找到的片段可以放进上下文，供模型这次作答。</text>
+<text x="44" y="528" fill="#c53030" font-weight="bold">贴一份通知进对话，不等于给模型做了微调。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L01 · 38:13　/　L03 · 11:25、18:41</text></svg>

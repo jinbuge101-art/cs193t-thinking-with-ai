@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L02 · 提示词与上下文腐化 | Thinking with AI</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafbf9;--paper:#fff;--ink:#202526;--muted:#525e60;--line:#d7dfdd;--accent:#1b55a3;--soft:#d7e6fb;--warn:#916016;--warn-bg:#fff6e3}
+@media(prefers-color-scheme:dark){:root{--bg:#131717;--paper:#1e2424;--ink:#eef3f2;--muted:#b1bfbd;--line:#3b4846;--accent:#acd0ff;--soft:#263532;--warn:#f3c67d;--warn-bg:#342a1b}}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}a{color:var(--accent);text-underline-offset:.22em}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.skip{position:absolute;top:0;left:1rem;transform:translateY(-120%)}.skip:focus{transform:none;background:var(--paper);z-index:3}.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}header{border-top:5px solid var(--accent);border-bottom:1px solid var(--line);background:var(--paper);padding:30px 0 25px}.eyebrow,.meta,.toc h2,figcaption,.jump,footer{font-size:.85rem}.eyebrow{font-weight:700;color:var(--accent);margin:0 0 8px}h1,h2,h3,h4{line-height:1.35;margin:0}h1{font-size:2.2rem}.idea{max-width:46em;margin:.6em 0}.meta{color:var(--muted);margin:.4em 0 0}.toc{margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}.toc h2{color:var(--muted);margin:0 0 .4em}.toc ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2em 2.2em;padding-left:1.4em;margin:0;font-size:.9rem}.toc li::marker{color:var(--muted)}main{padding:24px 0 0}.overview{padding:0 0 18px}.overview>p:not(.jump){max-width:52em}.chapter{padding:25px 0 22px;border-top:1px solid var(--line)}.chapter h2,.overview h2{font-size:1.42rem}.chapter h2{display:flex;align-items:baseline;gap:.6em;margin-bottom:15px}.chapter h2>span{color:var(--accent);font-size:.8rem;font-variant-numeric:tabular-nums}.columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}.story h3{font-size:1.06rem;margin:0 0 .4em}.story h3:not(:first-child){margin-top:1.2em}.story p{margin:0 0 .8em}.concept{border-left:3px solid var(--accent);padding:.55em .75em;background:var(--paper)}.pitfall{background:var(--warn-bg);border-left:3px solid var(--warn);padding:.55em .8em;margin-top:1em;font-size:.94rem}.pitfall h4{color:var(--warn)}.pitfall ul{margin:.4em 0 .1em;padding-left:1.2em}.pitfall li+li{margin-top:.4em}.figures{display:grid;gap:12px}.shot{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.enlarge{position:relative;display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}.enlarge:focus-visible{outline-offset:-4px}.enlarge img{display:block;width:100%;height:auto}.enlarge span{position:absolute;right:7px;bottom:7px;padding:1px 8px;background:#1a2624;color:#fff;border-radius:4px;font-size:.74rem}figcaption{padding:.5em .75em;line-height:1.55}figcaption>span{display:block;color:var(--accent);font-weight:700}.jump{margin:14px 0 0;color:var(--muted)}.jump a{display:inline-block;padding-inline:.12em;font-variant-numeric:tabular-nums}.table-wrap{border:1px solid var(--line);background:var(--paper)}table{border-collapse:collapse;width:100%;font-size:.87rem;line-height:1.55}caption,th,td{text-align:left}th,td{padding:.5em;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft)}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted)}footer p{margin:0 0 .4em}dialog{max-width:96vw;max-height:94vh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 12px 60px #0008}dialog::backdrop{background:#000c}dialog figure{margin:0}dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 120px);object-fit:contain;margin:auto;background:#fff}.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line)}.dialog-bar button{border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);min-width:40px;min-height:36px;cursor:pointer;font-size:1.3rem;line-height:1}
+.position-diagram{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;break-inside:avoid}
+.position-diagram ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:.7em;gap:.3em;list-style:none;text-align:center;font-size:.82rem}
+.position-diagram li{padding:.35em .25em;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+.position-diagram li:nth-child(2){background:var(--paper);border-style:dashed}
+.position-diagram strong{display:block}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}header{padding:22px 0 18px}h1{font-size:1.65rem}.columns{grid-template-columns:1fr;gap:14px}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1.6em}}
+@media(max-width:410px){.toc ol{grid-template-columns:1fr}}
+@media print{:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#111;--muted:#333;--line:#aaa;--accent:#111;--soft:#eee;--warn:#111;--warn-bg:#fff}body{font-size:10.5pt}.wrap{width:100%;max-width:none}header{padding:8pt 0}.chapter{padding:10pt 0}.columns{display:block}.figures{display:block;columns:2;column-gap:12pt}figure.shot,.pitfall,tr{break-inside:avoid}.shot{margin:0 0 8pt;box-shadow:none}h1,h2,h3{break-after:avoid}.skip,.enlarge span,dialog{display:none!important}a{color:inherit}footer{padding:8pt 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap">
+<p class="eyebrow">Stanford CS193T · Thinking with AI · 课堂图解</p>
+<h1>L02 · 提示词与上下文腐化</h1>
+<p class="idea">把目标、证据和上下文管清楚，让 AI 承担可检查的工作，同时把判断力与自己的声音留在人手里。</p>
+<p class="meta">时长 76:17 · <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk" target="_blank" rel="noopener noreferrer">原课视频</a></p>
+<nav class="toc" aria-label="本讲目录"><h2>本讲目录</h2><ol>
+<li><a href="#overview">这一讲要解决的问题</a></li>
+<li><a href="#sec-1">目标、提示风格与系统提示</a></li>
+<li><a href="#sec-2">给样例，再写清工作范围</a></li>
+<li><a href="#sec-3">先采访，再复盘提示</a></li>
+<li><a href="#sec-4">检查证据与可观测性</a></li>
+<li><a href="#sec-5">推理展示与独立核验</a></li>
+<li><a href="#sec-6">新话题新聊天，同主题也要整理</a></li>
+<li><a href="#sec-7">首因与近因偏置</a></li>
+<li><a href="#sec-8">资源管理与独立表达</a></li>
+</ol></nav>
+</div></header>
+<main id="content" class="wrap">
+<section id="overview" class="overview"><h2>这一讲要解决的问题</h2><p>为什么已经会和 AI 聊天，却仍常常要反复修改几十次，才得到一个勉强满意的结果？为什么答案说得坚定、附有引用，甚至展示了“思考”，仍然可能没有读完材料、误引原话或误解要求？为什么同一个对话用得越久，模型有时越懂你，有时却越来越固执？</p><p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00</a></p></section>
+<section id="sec-1" class="chapter">
+  <h2><span>01</span>目标、提示风格与系统提示</h2>
+  <div class="columns"><div class="story"><h3>从目标出发 · 先知道自己想得到什么</h3><p class="concept">在输入提示之前，先明确要完成的任务、结果要给谁用、希望产生什么效果。开场的互动式 prompting 并不排斥后续自主代理。明确目标、检查结果是两者共通的基础。</p><p>聊天门槛低，容易让人把“能随口问一句”误当作“已经说清任务”。模糊目标会把决策推给模型，后续只能靠不断否定输出找回方向。提前确定目的既能缩短试错，也能保留自己的价值判断。</p><h3>自然、直接、具体，以及 system prompt</h3><p class="concept">不必把提示写成法律条文或程序语言。用自然表达，直接说明要求与细节。讲师展示 Claude 的 system prompt，说明产品会在对话中加入用户未必直接看见的预设指令，涉及风格、行为与回答结构。公开这类指令也是 transparency 的一个例子。</p><p>好提示并没有固定的“机器腔”。自然语言仍然可以很精确。一句清楚的受众要求，往往比复杂但含糊的套话更有用。同时，模型的回答也受到产品预设影响，不能把观察到的所有行为都归因于自己的那一条提示。字幕与 PPT 第6–8页对 system prompt 作了入门级示意，均未展开各类指令的完整优先级规则。</p><h3>角色提示调整表达，不会凭空注入专业能力</h3><p class="concept">可以要求 AI 扮演“指导新人的资深房地产经纪人”，或者“标准很高但关心人的软件项目经理”。这里既要定义说话者，也要定义听众，才能调整解释深度、语气和反馈方式。</p><p>说“你是专家”并不能把训练中没有的专业知识写进模型权重。角色提示能调动既有表达模式，却不授予资格或保证事实正确。它适合明确如何沟通，不能代替材料与核验。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>好提示必须正式、复杂、像代码</strong><br>自然语言可以直接而具体。重点是表达要求</li><li><strong>给 AI 指派专家角色，就获得该专家的新知识</strong><br>角色主要调动既有能力与表达模式，不会写入新权重知识</li></ul></aside></div><div class="figures"><figure class="shot" data-page="5">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 5 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 5 页。从任务目标检查提示有没有写清楚。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 5 页 · 读书稿 § 2.1</span>从任务目标检查提示有没有写清楚。</figcaption>
+</figure><figure class="shot" data-page="7">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 7 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 7 页。把厂商预设放进上下文图，观察它和当前提示的位置。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 7 页 · 读书稿 § 2.2</span>把厂商预设放进上下文图，观察它和当前提示的位置。</figcaption>
+</figure><figure class="shot" data-page="8">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 8 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 8 页。继续用 Claude 的厂商预设示例讨论透明度与提示风格。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 8 页 · 读书稿 § 2.2</span>继续用 Claude 的厂商预设示例讨论透明度与提示风格。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=308s" target="_blank" rel="noopener noreferrer">05:08</a></p>
+</section>
+<section id="sec-2" class="chapter">
+  <h2><span>02</span>给样例，再写清工作范围</h2>
+  <div class="columns"><div class="story"><h3>Grounding · 给具体样例与真实材料</h3><p class="concept">grounding 指提供具体文档或例子，让模型的行为依托可指认的材料。若希望模仿自己的写作，可以给真实作品，而不只是列出“简洁、专业、亲切”等形容词。模型可能从样例里识别出作者自己也没意识到的习惯。</p><p>样例往往比抽象风格描述包含更多信息。给真实数据也可以降低 hallucination 风险，但材料在上下文里不等于模型一定忠实使用，更不等于幻觉完全消失。</p><h3>像管理者一样委派 · 聪明、热切的新实习生</h3><p class="concept">讲师在行业访谈中反复听到，有效使用 AI 与管理、委派的技能重叠。好管理者会说明目标、任务边界、可独立完成的部分与验收标准。把 AI 想象成聪明、努力但刚进办公室的实习生：它不知道组织惯例，也不知道你喜欢的备忘录格式。</p><p>结果不合意，可能是未表达的期待，而不只是模型能力不足。委派时应说明 who、what、when、where、how、why，尤其是作者身份、目标读者、使用场景、材料、限制、输出形式以及 success / acceptance criteria。讲师同时提醒，这个实习生比喻是有意采用的 anthropomorphizing，不是对 AI 心理状态的事实描述。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>Grounding 后就不会幻觉</strong><br>真实材料降低风险，仍需检查是否忠实使用</li></ul></aside></div><div class="figures"><figure class="shot" data-page="12">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 12 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 12 页。用详细委托明确任务范围和交付条件。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 12 页 · 读书稿 § 2.5</span>用详细委托明确任务范围和交付条件。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=828s" target="_blank" rel="noopener noreferrer">13:48</a></p>
+</section>
+<section id="sec-3" class="chapter">
+  <h2><span>03</span>先采访，再复盘提示</h2>
+  <div class="columns"><div class="story"><h3>Interview-me · 让 AI 采访你以补全需求</h3><p class="concept">如果一开始写不出完整任务说明，可以只交代高层目标，让模型先采访自己。讲师的活动策划示例要求至少 10 个问题。若已有较完整的 scope of work，则可以先要求至少 3 个澄清问题，再更新任务范围。</p><p>AI 可以帮助发现尚未察觉的需求缺口。这把一次性写出全部需求的负担变成回答具体问题。问题数量是课堂例子的引导手段，不能当作需求完整性的自动保证。结合后面的 observability，还应让模型把访谈结论写成可检查的任务说明，避免问完问题就凭隐藏假设开工。</p><h3>Prompt postmortem · 把成功迭代蒸馏成独立提示</h3><p class="concept">多轮修改终于得到满意成品时，请 AI 写一条 standalone prompt，使以后从空白对话也能尽量复现这种结果。只复制最后一句“就这样，再简短一点”没有用，因为成功依赖前面大量澄清和纠错。</p><p>真正可复用的资产，是经过验证的需求、格式、样例与标准。postmortem 把一次成功转成下一次更好的起点，也减少重复试错。这里的“第一次就得到”是优化目标，不是确定性承诺。新材料、新模型仍可能需要调整。它还可以帮助人复盘自己为什么满意，避免只会让 AI 再做一次。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>Interview-me 只要凑满 10 个问题就够</strong><br>提问用于发现需求。应检查访谈总结与遗漏</li><li><strong>Prompt postmortem 就是保存最后一句指令</strong><br>需要蒸馏整段成功过程，得到无需旧聊天也能理解的提示</li></ul></aside></div><div class="figures"><figure class="shot" data-page="13">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 13 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 13 页。用 Interview-me 先补齐需求，再开始执行。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 13 页 · 读书稿 § 2.6</span>用 Interview-me 先补齐需求，再开始执行。</figcaption>
+</figure><figure class="shot" data-page="14">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 14 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 14 页。把多轮修订中验证过的要求提炼为一条独立提示。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 14 页 · 读书稿 § 2.7</span>把多轮修订中验证过的要求提炼为一条独立提示。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=1374s" target="_blank" rel="noopener noreferrer">22:54</a> · <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=1512s" target="_blank" rel="noopener noreferrer">25:12</a></p>
+</section>
+<section id="sec-4" class="chapter">
+  <h2><span>04</span>检查证据与可观测性</h2>
+  <div class="columns"><div class="story"><h3>自报置信度不是对生成过程的测量</h3><p class="concept">追问“你刚才有多确定”“你的就业建议有没有受性别或种族影响”，模型仍会生成一段看似合理的回答。讲师强调，这次文本生成并没有自动获得此前内部节点激活等计算记录。</p><p>模型会写对自身输出的评价，不代表它拥有可靠的内省仪器。“有 95% 把握”不能自动视为校准后的正确概率。“没有偏见”也不能当作独立审计结果。应把关注点转向答案依据和可重复检查。字幕与 PPT 均未明确讨论外部校准、专门的不确定性估计工具或实验方法，不能把课堂提醒扩大成“一切置信度估计都不可能”。</p><h3>要证据，不要只接受断言</h3><p class="concept">事实要来源，引用要打开检查，名言要检索并核对逐字文本。讲师提到，搜索摘要可能精准迎合问题，但点开引用后，原文根本没有那么具体的内容。</p><p>“有链接”与“链接支持这句话”是两个不同的判断。检查至少要问：来源是否真实、相关段落是否存在、是否支持当前论断的具体程度。引用中换几个近义词也会失去逐字引用资格。即使降低随机性，也不能据此保证引文真实。本讲没有证明任何参数设置能够保证事实正确。</p><h3>Observability · 把可检查的过程放到可见处</h3><p class="concept">observability 是收集、解释系统运行、行为和表现证据的能力。对 AI 用户而言，可以要求报告处理数量、材料范围、中间任务说明等。在讲师的班级 PDF 案例中，模型给出专业分布，结尾却称只有 20 人，暴露出材料读取不完整。随后模型解释阅读工具有 20 页限制。这是课堂案例中模型给出的解释，不是本稿独立核验的工具事实。</p><p>一个简单的“你总共统计了多少人”可能比一大段流畅分析更能发现问题。要求访谈后回显 scope of work，也是在把理解外显化。可见的处理数量和中间产物仍需抽查，但它们为干预创造了入口。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>模型给出置信度百分比，就是客观概率</strong><br>自评文本不自动具有校准意义</li><li><strong>有引用就可以信</strong><br>必须打开原文，确认它支持对应论断与细节</li><li><strong>可观测性就是让模型展示所有内部思维</strong><br>可先检查材料范围、数量、任务说明等外部产物。这些不等于内部计算记录</li></ul></aside></div><div class="figures"><figure class="shot" data-page="17">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 17 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 17 页。打开原文，检查引用能否支持对应论断。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 17 页 · 读书稿 § 2.10</span>打开原文，检查引用能否支持对应论断。</figcaption>
+</figure><figure class="shot" data-page="19">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 19 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 19 页。用可检查的数量和材料范围做一次快速核对。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 19 页 · 读书稿 § 2.11</span>用可检查的数量和材料范围做一次快速核对。</figcaption>
+</figure><figure class="shot" data-page="20">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 20 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 20 页。让模型回显关键材料和理解，便于发现遗漏。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 20 页 · 读书稿 § 2.11</span>让模型回显关键材料和理解，便于发现遗漏。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=2216s" target="_blank" rel="noopener noreferrer">36:56</a> · <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=2396s" target="_blank" rel="noopener noreferrer">39:56</a></p>
+</section>
+<section id="sec-5" class="chapter">
+  <h2><span>05</span>推理展示与独立核验</h2>
+  <div class="columns"><div class="story"><h3>Reasoning models 与 chain of thought</h3><p class="concept">讲师把 reasoning models 介绍为回答前进行内部迭代的系统，并用“多个模型副本互相交谈”帮助理解 chain of thought。她展示了不同产品中类似转录、提纲或摘要的思考展示，并指出内部迭代也消耗 token，最终答案短不代表总工作量小。</p><p>应根据任务选择 effort，而不能只按可见答案长度估计资源。展示的思考摘要可以帮助了解系统呈现的处理方向，却不是神经网络内部状态的完整记录，也不免除证据检查。“副本交谈”是课堂解释模型，不足以断言所有推理产品都采用真实多代理架构。具体实现与当前界面行为，字幕与 PPT 均未明确。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>推理展示越长，事实必然越准确</strong><br>更多迭代会增加资源消耗，展示摘要仍需独立核验</li></ul></aside></div><div class="figures"><figure class="shot" data-page="23">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 23 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 23 页。展开课堂示例的说明，查看影响题辞选择的顾虑。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 23 页 · 读书稿 § 2.12</span>展开课堂示例的说明，查看影响题辞选择的顾虑。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=2792s" target="_blank" rel="noopener noreferrer">46:32</a></p>
+</section>
+<section id="sec-6" class="chapter">
+  <h2><span>06</span>新话题新聊天，同主题也要整理</h2>
+  <div class="columns"><div class="story"><h3>Context management · 新话题，新对话</h3><p class="concept">上下文窗口应主动管理。把分手建议、咖喱食谱和微积分连在同一条长对话里，会带入大量当前任务不需要的内容。新话题宜新开聊天。同一话题则要权衡旧上下文是否仍有用。</p><p>对话越长，并不天然意味着帮助越大。旧学习困难、有效类比可能有价值，无关细节却可能稀释注意并增加输入负担。聊天列表的历史、当前实际送入模型的上下文、产品记忆也不应混为一谈。本讲没有逐一明确各产品如何截断、缓存或压缩历史。</p><h3>Context rot · 同一话题也可能需要重开</h3><p class="concept">context rot 指上下文过于臃肿时出现的负面影响。模型可能越来越沿用旧框架，产生 tunnel vision，把偶然插曲当成长久偏好。字幕中的例子是，某次用了海绵宝宝类比，之后模型就不断重复，即使用户并不喜欢。</p><p>需要清理的未必是“不同主题”，也可能是同主题下过时、不相关或误判的历史。这里没有发生重新训练权重。变化的是后续生成持续受到对话内容的影响。讲师还提到长期聊天可能强化不健康思维的严重风险，但字幕没有给出可据以量化因果和发生率的研究数据。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>同一主题永远应留在同一条聊天里</strong><br>有用的连续性与 context rot 要一起权衡</li></ul></aside></div><div class="figures"><figure class="shot" data-page="27">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 27 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 27 页。咖喱聊天的旧内容会占用微积分任务的窗口。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 27 页 · 读书稿 § 2.13</span>咖喱聊天的旧内容会占用微积分任务的窗口。</figcaption>
+</figure><figure class="shot" data-page="28">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 28 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 28 页。对照同一主题长聊的连续性与旧内容反复干扰的问题。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 28 页 · 读书稿 § 2.14</span>对照同一主题长聊的连续性与旧内容反复干扰的问题。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=3219s" target="_blank" rel="noopener noreferrer">53:39</a> · <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=3437s" target="_blank" rel="noopener noreferrer">57:17</a></p>
+</section>
+<section id="sec-7" class="chapter">
+  <h2><span>07</span>首因与近因偏置</h2>
+  <div class="columns"><div class="story"><h3>Primacy / recency bias 与 lost in the middle</h3><p class="concept">讲师在 [62:15] 起介绍首因偏置与近因偏置：上下文开头、结尾的信息可能得到更多关注，中间信息相对容易被忽略。在课堂示意中，最前面是 system prompt，最近的是用户当前问题。长任务说明最重要的信息应放在顶部或底部。</p><p>窗口能装下，不等于内容能被同等利用。context rot 关心历史内容怎样积累成负担。位置偏置关心当前上下文内的信息如何因位置而被不同程度关注。二者有关，但不能互相替代。把约束放在末尾有助于提醒，也不能保证遵守，更不能改变系统级指令优先级。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>首因近因偏置意味着中间内容完全不处理</strong><br>是关注与利用程度的问题，不等于中间被物理删除</li></ul></aside></div><div class="figures"><figure class="shot" data-page="29">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 29 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 29 页。课件把开头、结尾更易被关注和中段内容易被忽略的现象放在一起。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 29 页 · 读书稿 § 2.15</span>课件把开头、结尾更易被关注和中段内容易被忽略的现象放在一起。</figcaption>
+</figure><figure class="position-diagram">
+  <ol aria-label="长上下文中的三个位置"><li><strong>开头</strong>较易被关注</li><li><strong>中间</strong>较易被忽略</li><li><strong>结尾</strong>较易被关注</li></ol>
+  <figcaption>根据读书稿 § 2.15 整理 · 位置偏置示意</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=3735s" target="_blank" rel="noopener noreferrer">62:15</a></p>
+</section>
+<section id="sec-8" class="chapter">
+  <h2><span>08</span>资源管理与独立表达</h2>
+  <div class="columns"><div class="story"><h3>资源管理与 independent voice</h3><p class="concept">模型与 effort 要匹配任务。有文本就直接给文本，避免先转成截图再识别。简单乘法用计算器，已知关键词查找用 Ctrl+F。效率、预算和环境影响经常同向改善，但并非总一致。收尾则强调，不要把了解自己的想法、偏好与内心的权力交给 AI。</p><p>最强模型加最高思考强度不是每个任务的最优配置。更深的风险是人变成“不懂业务的老板”：会下命令，却逐渐失去自己执行、判断和修正的能力。讲师建议让 AI 写下下次独立完成的步骤，并定期复习。还要设计技能退化的外部警报，因为主观感觉可能察觉不到缓慢遗忘。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>自己感觉还会做，就足以证明技能没有退化</strong><br>应用不依赖 AI 的任务表现来检测</li></ul></aside></div><div class="figures"><figure class="shot" data-page="37">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 37 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 37 页。挑一项希望保持的技能，用外部检查及早发现退化。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 37 页 · 读书稿 § 2.16</span>挑一项希望保持的技能，用外部检查及早发现退化。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk&amp;t=3905s" target="_blank" rel="noopener noreferrer">65:05</a></p>
+</section>
+</main>
+<footer class="wrap"><p>来源为 Stanford CS193T 课堂 PPT、字幕和课程读书稿《L02_提示词与上下文腐化.md》。</p><p>截图随页面保存。视频跳转需要联网，产品界面以课堂演示为准。</p></footer>
+<dialog aria-labelledby="viewer-title" id="viewer"><div class="dialog-bar"><strong id="viewer-title">课堂截图</strong><form method="dialog"><button aria-label="关闭截图" title="关闭截图" autofocus>×</button></form></div><figure><figcaption id="viewer-caption"></figcaption></figure></dialog>
+<script>
+(() => {
+  const viewer = document.querySelector('#viewer');
+  const caption = document.querySelector('#viewer-caption');
+  const title = document.querySelector('#viewer-title');
+  let trigger, enlarged;
+  for (const button of document.querySelectorAll('.enlarge')) {
+    button.addEventListener('click', () => {
+      const card = button.closest('figure');
+      const img = card.querySelector('img');
+      enlarged = img.cloneNode();
+      enlarged.removeAttribute('loading');
+      caption.before(enlarged);
+      caption.textContent = card.querySelector('figcaption').innerText.replace(/\n/g, ' · ');
+      title.textContent = 'PPT 第 ' + card.dataset.page + ' 页';
+      trigger = button;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    enlarged?.remove();
+    trigger?.focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>

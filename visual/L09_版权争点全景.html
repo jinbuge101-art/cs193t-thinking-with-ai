@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>L09 · AI 版权争点全景图｜Stanford CS193T</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fcfbf6;--outer:#eaece7;--ink:#172f38;--body:#29424b;--muted:#50656a;--line:#c7d1cc;--mint:#e1f1eb;--teal:#00675d;--sea:#8bbdb0;--peach:#fae9df;--clay:#a33920;--rose:#d79a82;--sand:#f6efd9;--gold:#80540b;--white:#fffefa;--band:#183440;--pale:#e5efec;--sun:#ed976a}
+@media screen and (prefers-color-scheme:dark){:root{--paper:#122228;--outer:#0d191e;--ink:#f0f3eb;--body:#d9e4e5;--muted:#b1c5c8;--line:#40565b;--mint:#153b36;--teal:#85e1ca;--sea:#518b80;--peach:#442c27;--clay:#ffb090;--rose:#ab715f;--sand:#393321;--gold:#f1ca80;--white:#192c32;--band:#203e49;--pale:#e3ecee;--sun:#ef996c}}
+html{scroll-padding-top:16px}body{margin:0;background:var(--outer);color:var(--body);font-family:system-ui,'Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;overflow-wrap:anywhere}
+main{max-width:1240px;background:var(--paper);margin:auto;padding:0 clamp(20px,4vw,54px) 24px}
+h1,h2,h3,h4,p,figure,ol,ul,dl,dd{margin:0}h1,h2,h3,h4,strong,b{color:var(--ink)}h1,h2,h3,h4{line-height:1.35;text-wrap:balance}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}a:hover{color:var(--teal)}a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}svg{width:100%;display:block;height:auto}small,.ref,.mast,.section-id,.tag,nav{font-size:13px;font-variant-numeric:tabular-nums;line-height:1.55;color:var(--muted)}.ref{display:block;margin-top:7px}small{display:block}.row,.mast,header,.heading,.subhead,nav,.footline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mast{border-block:4px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0}.course{letter-spacing:.075em;display:flex;align-items:center;gap:12px}.course span{background:var(--ink);color:var(--paper);padding:2px 9px;letter-spacing:.08em}
+header{padding:16px 0 17px;flex-wrap:nowrap}h1{font-size:clamp(35px,4.2vw,53px);letter-spacing:.01em}header p{margin-top:5px;font-size:17px}header svg{width:31%;max-width:344px;flex:none}.overview,.columns,.trio,.factors,.cs,.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.overview{position:relative;isolation:isolate}.wash,.frame{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.in{--accent:var(--teal);--tint:var(--mint);--edge:var(--sea)}.out{--accent:var(--clay);--tint:var(--peach);--edge:var(--rose)}.branch{padding:18px 28px 17px;position:relative}.branch h2{font-size:25px;color:var(--accent)}.branch h2 span,.code{font-size:13px;letter-spacing:.13em;font-weight:750;margin-left:7px}.branch .row{gap:2px 12px}.branch small{color:var(--accent)}.branch ul{list-style:none;padding:0;margin-top:11px;display:grid;gap:8px}.branch li{display:grid;grid-template-columns:3.3em 1fr;align-items:baseline;gap:12px;line-height:1.55}.branch li b{color:var(--accent);font-size:14px;text-align:center;background:var(--white);padding:2px 0;border-radius:3px}.branch li span{min-width:0}.divide{width:40px;position:absolute;top:50%;left:100%;transform:translate(-50%,-50%)}.out.branch{padding-left:35px}.in.branch{padding-right:35px}.verdict{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:20px;line-height:1.45;padding:11px 16px;text-align:center;background:var(--band);color:var(--pale)}.verdict strong{color:#fff}.verdict span{font-size:16px}.subhead{margin:19px 0 10px;gap:5px 15px}.subhead h2{font-size:21px}.cs,.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.cs article{position:relative;isolation:isolate;padding:16px 19px 14px;--accent:var(--gold)}.frame rect{fill:var(--white);stroke:var(--line);stroke-width:2;vector-effect:non-scaling-stroke}.cs h3{display:flex;align-items:center;gap:10px;font-size:20px}.cs h3 svg{width:35px;flex:none;color:var(--accent)}.cs h3 span{font-size:15px;color:var(--accent);font-weight:600}.cs p{font-size:15px;line-height:1.6;margin-top:4px}.cs p:first-of-type{font-size:16px;font-weight:650;color:var(--ink);margin-top:9px}.cs small{margin-top:7px}.line-note{margin-top:12px;font-size:16px;padding:9px 14px;background:var(--sand);display:flex;gap:5px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.line-note b{color:var(--gold)}nav{margin:18px 0 0;justify-content:start;gap:8px 24px}nav a{text-decoration:none;font-size:14px;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);padding:3px 0}nav a span,.section-id{color:var(--teal);font-weight:750;letter-spacing:.1em;margin-right:8px}
+.chapter{margin-top:44px;border-top:2px solid var(--ink);padding-top:18px}.heading{margin-bottom:17px;align-items:baseline;gap:6px 12px}h2{font-size:clamp(24px,2.3vw,30px)}.heading h2{display:flex;align-items:baseline}.section-id{font-size:15px;margin-right:15px}.columns{gap:36px}.columns h3{font-size:21px;color:var(--accent);border-bottom:2px solid var(--edge);padding-bottom:10px}.columns article,.trio>div,.factors article{min-width:0}.item{padding:16px 0 0}.item+.item{margin-top:15px;border-top:1px solid var(--line)}h4{font-size:18px;margin-bottom:6px}.tag{color:var(--accent);display:inline-block;background:var(--tint);font-size:13px;padding:2px 8px;margin-right:9px;vertical-align:2px;font-weight:650}.item p+p{margin-top:8px}.item strong{color:var(--accent)}.example{margin-top:22px;border-left:4px solid var(--gold);padding:14px 20px;background:var(--sand)}.example strong{color:var(--gold)}.intro{margin-bottom:17px;max-width:62em}.compare{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15.5px}.compare th,.compare td{text-align:left;vertical-align:top;border:1px solid var(--line);padding:14px 17px}.compare thead th{color:var(--ink);background:var(--mint);font-size:18px}.compare th:first-child{width:12%;color:var(--ink);background:var(--outer)}.compare td{background:var(--white)}.compare small{margin-top:7px}.compare thead span{display:block;font-size:13px;font-weight:450;color:var(--muted)}.compare tbody th{font-size:16px}.trio{gap:24px}.trio h3,.factors h3{font-size:19px;margin-bottom:7px}.trio h3{border-top:2px solid var(--line);padding-top:12px}.trio h3 span{display:block;font-size:14px;color:var(--gold);margin-bottom:5px}.news{margin-top:23px;gap:26px;padding:21px 24px;background:var(--sand);grid-template-columns:1fr 1.35fr;align-items:center}.news h3{font-size:20px;margin-bottom:7px;color:var(--gold)}.news svg{color:var(--gold)}svg text{font-family:system-ui,'Microsoft YaHei',sans-serif;fill:var(--ink)}.news text{font-size:16px;font-weight:600}.news rect{fill:var(--white);stroke:currentColor}.news figcaption{margin-top:10px;font-size:14px;text-align:center;color:var(--gold)}.flag{padding:4px 10px;background:var(--sand);color:var(--gold);font-weight:700;font-size:14px}.factors{gap:1px;border:1px solid var(--line);background:var(--line);counter-reset:f}.factors article{counter-increment:f;background:var(--white);padding:19px 20px 17px 60px;position:relative}.factors article:before{content:counter(f,decimal-leading-zero);position:absolute;left:18px;top:14px;font:italic bold 24px/1.5 Georgia,serif;color:var(--teal)}.factors h3 span{display:block;color:var(--muted);font-size:14px;font-weight:550;margin-top:2px}.balance{margin:14px 0}.balance b{color:var(--teal)}footer.chapter{background:var(--band);color:var(--pale);border:0;padding:24px 26px;margin-top:32px}footer h2,footer b{color:white}footer h2{font-size:24px;margin-bottom:16px}footer .trio{list-style:none;padding:0}footer b{display:block;margin-bottom:5px;font-size:17px}footer small{color:#c1d5da;margin-top:9px}footer li{font-size:15px}.footline{margin-top:19px;font-size:13px;color:var(--muted)}
+@media screen and (max-width:1020px){main{padding-inline:24px}.branch,.out.branch,.in.branch{padding-inline:23px}.branch .row{display:block}.branch small{margin-top:5px}.cs{gap:10px}.cs article{padding:13px}.cs h3{gap:7px}.columns{gap:24px}.compare th,.compare td{padding:12px}.news{grid-template-columns:1fr 1fr}.mast{gap:6px}}
+@media screen and (max-width:800px){main{max-width:690px;padding:0 18px 20px}.mast{align-items:flex-start}.mast>span{width:100%}header{position:relative}header p{padding-right:0;font-size:16px}header svg{display:none}.cs,.trio,.columns,.news,.factors,.overview{grid-template-columns:1fr}.branch,.out.branch,.in.branch{padding:19px 18px;background:var(--tint)}.in.branch{border-top:4px solid var(--teal);padding-bottom:25px}.out.branch{border-top:2px solid var(--ink);padding-top:24px}.wash{display:none}.divide{top:100%;left:50%;width:35px;z-index:1}.branch .row{display:flex}.branch h2{font-size:22px}.branch ul{margin-top:13px;gap:11px}.branch li{gap:8px}.verdict{font-size:18px;gap:1px}.verdict span{font-size:15px}.subhead{margin-top:23px}.cs article{padding:15px 17px}.cs h3{gap:10px}.cs h3 svg{width:32px}.cs p{font-size:16px}.chapter{margin-top:34px}.heading h2{display:block}.section-id{display:block;margin-bottom:6px}.columns{gap:30px}.trio{gap:18px}.compare,.compare tbody,.compare tr,.compare th,.compare td{display:block}.compare thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.compare tbody th:first-child{width:100%;background:var(--mint);border:none}.compare td{border-width:0 0 1px;font-size:16px}.compare td:before{content:attr(data-party);display:block;font-size:15px;font-weight:750;color:var(--teal);margin-bottom:4px}.compare tr+tr{margin-top:15px}.news{gap:14px;padding:16px}.news figure{max-width:430px;margin:auto}.factors article{padding:16px 14px 15px 48px}.factors article:before{left:11px;font-size:21px}.example{padding:13px 15px}.footline{gap:6px}footer.chapter{padding:20px}nav{gap:7px 14px}}
+@media screen and (max-width:420px){main{padding-inline:12px}h1{font-size:clamp(27px,8.2vw,34px)}.mast{font-size:12px}.branch,.in.branch,.out.branch{padding-inline:13px}.branch li{grid-template-columns:2.65em 1fr}.branch li b{font-size:13px}.branch small{font-size:12px}.verdict span{width:100%}.news{padding-inline:10px}.line-note{padding:12px}.cs h3 span{font-size:14px}}
+@page{size:A4 portrait;margin:10mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:white}main{margin:0;width:1150px;max-width:none;zoom:.615;padding:0}nav,.footline a{display:none}.chapter{margin-top:24px;padding-top:13px}.heading{margin-bottom:12px}.item{padding-top:12px}.item+.item{margin-top:12px}.example{margin-top:14px}.chapter,article,figure,footer,tr{break-inside:avoid}.page{break-before:page}footer.chapter{padding:20px}.ref,small{font-size:14px}.factors article{padding-block:15px}.news{margin-top:18px}.chapter.page{margin-top:0}}
+</style>
+</head>
+<body>
+<main id="top">
+<div class="mast"><b class="course"><span>L09</span> STANFORD CS193T　/　美国版权</b><span>本文是课程内容整理，不构成法律意见。判例状态按课程录制时（2026 秋）的陈述记录。</span></div>
+<header>
+<div><h1>AI 版权争点全景图</h1><p>一本小说被用来训练模型。后来，模型又写了一篇故事。谁能对哪一步提出异议？</p></div>
+<svg viewBox="0 0 354 108" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="var(--teal)" stroke-width="2"><path fill="var(--mint)" d="M7 30Q30 25 57 37Q79 24 106 30V92Q83 86 57 98Q29 86 7 92Z"/><path d="M12 22Q36 20 57 33Q78 20 101 22V86Q79 81 57 94Q36 82 12 86Z" fill="var(--paper)"/><path d="M18 15Q40 15 57 30Q75 15 95 15V78Q76 78 57 91Q39 78 18 78Z" fill="var(--mint)"/><path d="M57 30V91M25 31Q37 31 49 39M25 40Q36 40 49 48M25 49Q37 49 49 57M25 58Q34 58 42 63M65 39Q76 31 88 31M65 48Q76 40 88 40M65 57Q76 49 88 49M65 66Q74 59 80 59"/></g>
+<g stroke="var(--teal)" stroke-width="1.5"><path d="M105 42C144 42 137 14 178 14M105 56C144 56 151 88 178 88M105 69C145 69 141 27 178 27M112 49C150 49 139 74 178 74M112 62C136 62 152 48 178 48"/><path d="M105 34H127M108 77H130" stroke-dasharray="2 5"/></g>
+<g stroke="var(--clay)" stroke-width="1.5"><path d="M178 14C218 14 211 55 258 55M178 88C217 88 215 30 258 30M178 27C220 27 218 80 258 80M178 74C216 74 221 43 258 43M178 48C219 48 218 68 258 68"/></g>
+<g stroke="var(--ink)" stroke-width="1.5" fill="var(--paper)"><circle cx="138" cy="33" r="4"/><circle cx="156" cy="79" r="3"/><circle cx="178" cy="14" r="3.5"/><circle cx="178" cy="27" r="3.5"/><circle cx="178" cy="48" r="6" fill="var(--ink)"/><circle cx="178" cy="74" r="3.5"/><circle cx="178" cy="88" r="3.5"/><circle cx="224" cy="39" r="4"/><circle cx="234" cy="73" r="3"/></g>
+<g stroke="var(--clay)" stroke-width="2"><rect x="253" y="18" width="68" height="82" rx="3" fill="var(--peach)"/><path d="M260 9H311L328 26V93H260Z" fill="var(--paper)"/><path d="M311 9V26H328M270 63H307M270 72H297M270 81H288"/><circle cx="303" cy="35" r="8" fill="var(--sun)" stroke="none"/><path fill="var(--peach)" d="M270 53L285 32 295 44 301 40 317 53Z"/><path fill="var(--peach)" d="M304 84L306 72 340 38 349 47 315 81Z"/><path d="M306 72L315 81M334 44L343 53M304 84L309 82 305 79Z"/></g></svg>
+</header>
+<section aria-label="两个阶段，两套判断">
+<div class="overview">
+<svg class="wash" viewBox="0 0 1120 220" preserveAspectRatio="none" aria-hidden="true">
+<rect width="560" height="220" fill="var(--mint)"/><rect x="560" width="560" height="220" fill="var(--peach)"/>
+<path d="M0 2H560" stroke="var(--teal)" stroke-width="4"/><path d="M560 2H1120" stroke="var(--clay)" stroke-width="4"/>
+<path d="M560 0V220" stroke="var(--ink)" stroke-width="2"/><path d="M539 110H581" stroke="var(--ink)" stroke-width="2"/>
+</svg>
+<article class="branch in"><div class="row"><h2>训练阶段 <span>INPUT</span></h2><small>PPT 第 11 页 · [17:52–20:04]</small></div>
+<ul><li><b>取得</b><span>书从哪里来？爬取、购买和取得授权，要分别查证。<small style="display:inline">〔手册 §3〕</small></span></li>
+<li><b>使用</b><span>用受保护的书训练，算不算<a href="#fair">合理使用（fair use）</a>？</span></li>
+<li><b>诉讼</b><span>约 150 宗诉讼，多数待决。至少一案认定训练属合理使用。<a href="#cases">Bartz 案和解 15 亿美元</a>。</span></li></ul>
+<svg class="divide" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="var(--ink)"/><path d="M12 18H32M12 26H32M29 10L15 34" stroke="var(--paper)" stroke-width="3.3" stroke-linecap="round"/></svg></article>
+<article class="branch out"><div class="row"><h2>生成阶段 <span>OUTPUT</span></h2><small>PPT 第 12–13 页 · [27:05–29:26]</small></div>
+<ul><li><b>权属</b><span>新故事的版权归谁？先找出成品中由人创作的表达。</span></li>
+<li><b>改编</b><span>输出是否改编了原作受保护的表达，构成<a href="#adapt">衍生作品（derivative work）</a>？<small style="display:inline">〔补讲 §2.2〕</small></span></li>
+<li><b>注册</b><span>人能为哪些部分申请登记？课堂提到的若干申请中，复杂的提示词仍不足以支持版权主张。</span></li></ul></article>
+</div>
+<p class="verdict"><strong>训练合法 ≠ 输出也合法。</strong><span>这是两个阶段，两套判断。</span></p>
+</section>
+<section aria-labelledby="three-title">
+<div class="subhead"><h2 id="three-title">创作者的三个 C</h2><small>Heidi Bond（笔名 Courtney Milan）提出的诉求 · PPT 第 15 页</small></div>
+<div class="cs">
+<article><svg class="frame" viewBox="0 0 350 160" preserveAspectRatio="none" aria-hidden="true"><rect width="350" height="160"/></svg>
+<h3><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="34" height="22" rx="11"/><circle cx="25" cy="20" r="8" fill="var(--sand)"/><path d="M21 20l3 3 5-6"/></svg>同意 <span lang="en">Consent</span></h3>
+<p>我能决定这本书是否参加训练吗？</p><p>作者同意参与训练，仍要另问哪些作品实际被用过、如何署名和分成。</p><small>PPT 第 15 页 · [35:34–36:18]</small></article>
+<article><svg class="frame" viewBox="0 0 350 160" preserveAspectRatio="none" aria-hidden="true"><rect width="350" height="160"/></svg>
+<h3><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="25" height="29" rx="3"/><path d="M10 12H23M10 18H17M10 24H14M30 29L37 36"/><circle cx="25" cy="24" r="8" fill="var(--sand)"/></svg>署名 <span lang="en">Credit</span></h3>
+<p>我能查到模型用过我的哪部作品吗？</p><p>这里的署名也包括披露训练所用作品。书名在清单上，不代表作者同意或已收款。</p><small>PPT 第 15 页 · [36:18–37:49]</small></article>
+<article><svg class="frame" viewBox="0 0 350 160" preserveAspectRatio="none" aria-hidden="true"><rect width="350" height="160"/></svg>
+<h3><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><ellipse cx="15" cy="11" rx="12" ry="5"/><path d="M3 11V26C3 32 20 32 23 30M27 11V17M3 18C3 23 15 24 19 22"/><circle cx="27" cy="26" r="10" fill="var(--sand)"/><path d="M27 20V32M30 22H25Q21 25 27 26T29 30H24"/></svg>报酬 <span lang="en">Compensation</span></h3>
+<p>作品带来的收益，作者能分到多少？</p><p>署名不等于付钱。收到报酬，也要核对作者同意了哪些用途、作品怎样被标明。</p><small>PPT 第 15 页 · [37:49–38:34]</small></article>
+</div>
+<p class="line-note"><b>来源链接有价值，但不自动带来同意、报酬或流量。</b><small>PPT 第 14–15 页 · [40:50–43:03]</small></p>
+</section>
+<nav aria-label="深入阅读"><a href="#stages"><span>01</span>两阶段案例</a><a href="#positions"><span>02</span>三方立场</a><a href="#creators"><span>03</span>三个 C 与新闻业</a><a href="#fair"><span>04</span>合理使用四要素</a><a href="#recap"><span>05</span>三件事</a></nav>
+<section class="chapter" id="stages">
+<div class="heading"><h2><span class="section-id">01</span>从一本书到一篇新故事</h2><small>课堂案例与补讲示例 · PPT 第 11–13 页</small></div>
+<div class="columns">
+<article class="in"><h3>训练时，先追溯那份副本</h3>
+<div class="item"><h4><span class="tag">来源</span>谁写的？从哪里拿到的？</h4>
+<p>假设训练团队买过纸质书，又从网上爬取了同名电子版。购书凭证能说明纸书的来历。电子版由谁提供、谁允许复制、许可是否涵盖训练，仍要逐项核对。课堂没有交代下方案件中书籍的取得细节。</p><small class="ref">整理者设例 · PPT 第 11 页 [17:10–20:04] · 手册 §3，争点 3</small></div>
+<div class="item"><h4><span class="tag">作品</span>网上看得到，就能自由使用吗？</h4>
+<p>课堂把没有录下的闲谈与写下来的私信放在一起比较。私信和评论也可能包含受保护的原创表达，极短的“wya?”却可能缺少独创性。即使从美国政府网站取得照片，也要查清拍摄者。网页可能转载了第三方的作品。</p><small class="ref">PPT 第 12–13 页 · [23:57–27:05]</small></div>
+<div class="item" id="cases"><h4><span class="tag">案件</span>裁决和和解各说明了什么？</h4>
+<p><strong>裁决。</strong>在约 150 宗相关诉讼中，课堂说多数仍待决，至少一宗裁决支持 AI 公司，认为该案中的训练属于合理使用。课件没有在这句话下写出案名，不能据相邻位置把它认作下一项。</p><small class="ref">PPT 第 11 页 · [17:52–19:20]</small>
+<p style="margin-top:10px"><strong>和解。</strong><i lang="en">Bartz v. Anthropic</i> 涉及作者的整本书。课件给出的和解总额为 <b>15 亿美元</b>，按符合条件的书粗算，每本约 <b>$3,000</b>。讲师还提醒有律师费等因素，无法从这个约数推算每位作者的净收入。</p><small class="ref">PPT 第 11 页 · [19:20–20:04] · 手册 §4</small></div>
+</article>
+<article class="out"><h3>生成后，回到成品里的表达</h3>
+<div class="item"><h4><span class="tag">权属</span>能说“这是我的作品”吗？</h4>
+<p>按讲师的例子，用户只输入一句提示，让模型生成一张牛仔图。用户不会因为提了要求就取得图像版权，工具公司也不会因为开发了模型就取得它。把例子换成模型写的八页文章，篇幅增加也没有回答谁创作了文字。</p><small class="ref">PPT 第 12–13 页 · [27:05–28:39]</small></div>
+<div class="item" id="adapt"><h4><span class="tag">改编</span>原作者对新故事有什么权利？</h4>
+<p>假如模型把这本书逐章翻译成另一种语言，译文虽然换了措辞，仍建立在原书的表达上。翻译是典型的<strong>衍生作品（derivative work）</strong>。再查权利人允许了哪些改编，以及是否适用法定例外。</p>
+<p>换成另一篇故事，只知道这本书进过训练集，还缺一项关键证据。把两份文本放在一起，能指出新故事重现或改编了原书的哪些受保护表达吗？</p><small class="ref">课外补充 ·《L09 补讲》§2.2 · 17 U.S.C. §§101、106<br>课堂相关讨论见 PPT 第 11–13 页，未分析衍生作品的认定。</small></div>
+<div class="item"><h4><span class="tag">注册</span>写了几十轮提示词够不够？</h4>
+<p>讲师说，美国版权局拒绝了若干注册申请，认为这些申请中提示的复杂程度仍不足以支持主张。课程没有给出提示轮数或人工修改比例。对于混合创作，可以把草稿与成品对照，圈出人写的段落、创造性的编排和实际改写，再说明希望保护哪些部分。</p><small class="ref">PPT 第 12–13 页 · [28:39–29:26] · 补讲 §2.4<br>美国版权局《Copyright and Artificial Intelligence》第二部分</small></div>
+</article>
+</div>
+<aside class="example"><strong>把两个答案放在一起。</strong>即使训练团队取得了这本书的训练许可，发布逐章译本时仍要查许可是否覆盖翻译。反过来，即使没人能为纯生成文字主张版权，原作者对书中表达的权利也不会因此消失。<small class="ref">整理者推演 · PPT 第 11–13 页 [17:52–20:04、27:05–29:26] · 补讲 §2.2、§2.4 · 17 U.S.C. §§103、106</small></aside>
+</section>
+<section class="chapter page" id="positions">
+<div class="heading"><h2><span class="section-id">02</span>三方立场对照</h2><small>据读书稿 §2.3–2.9、§4–5 整理</small></div>
+<p class="intro">企业一栏取自 Nick Clegg 的公开发言，创作者一栏取自公众意见与新闻业案例。法律界一栏归纳法院和版权局分别要处理的问题。课堂没有给出各方内部的统一立场。<small class="ref">PPT 第 11、13–15 页 · [21:36–23:05、28:39–29:26、38:34–39:21]</small></p>
+<table class="compare" aria-label="AI 公司、创作者与法律界的主张、论据和顾虑">
+<thead><tr><th scope="col">比较项</th><th scope="col">AI 公司<span>训练规模与许可成本</span></th><th scope="col">创作者<span>选择权与持续收入</span></th><th scope="col">法律界<span>裁判与登记的范围</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">核心主张</th>
+<td data-party="AI 公司">要求训练前逐件寻找权利人并征得同意，在海量数据上很难实行。<small>PPT 第 11 页 · [21:36–22:20]</small></td>
+<td data-party="创作者">作者希望自己决定作品是否参与训练，知道作品怎样被用，并分享由此产生的收益。<small>PPT 第 15 页 · [35:34–38:34]</small></td>
+<td data-party="法律界">法院判断具体使用能否适用合理使用。版权局审查申请作品中哪些表达由人创作。<small>[18:36–19:20、27:55–29:26]</small></td></tr>
+<tr><th scope="row">最强论据</th>
+<td data-party="AI 公司">训练材料还可能包括日常表达。连普通用户写下的长评论和私信都可能受保护，光是确认该去问谁就要投入大量工作。<small>PPT 第 11–13 页 · [22:20–25:34]</small></td>
+<td data-party="创作者">记者冒险采访，评测者花钱买产品并亲自验证。模型能迅速汇总结果，调查和测试的成本仍由原作者承担。<small>PPT 第 14 页 · [29:26–33:19]</small></td>
+<td data-party="法律界">同样写的是源代码，课堂把人写的代码和模型独立生成的代码分列。文件类型相同，作者身份改变了保护资格的判断。<small>PPT 第 12–13 页 · [27:55–28:39]</small></td></tr>
+<tr><th scope="row">最担心的</th>
+<td data-party="AI 公司">Clegg 担心，若只有英国要求逐一征求许可，英国的 AI 产业会受重创。这是他对竞争后果的预测。<small>PPT 第 11、13 页 · [21:36–23:05]</small></td>
+<td data-party="创作者">作者可能连书是否被用过都无从确认。新闻网站即使得到署名，也可能失去支撑下一次采访的访问和收入。<small>[33:19、37:04–37:49、43:03]</small></td>
+<td data-party="法律界">课堂材料能支持的判断有限。把一案的裁决套给所有训练，或把几项注册驳回套给所有混合创作，都会忽略具体事实。<small>读书稿 §4 · [17:52–20:04、28:39–29:26]</small></td></tr>
+</tbody></table>
+</section>
+<section class="chapter" id="creators">
+<div class="heading"><h2><span class="section-id">03</span>有了来源链接，三个 C 解决了几个？</h2><small>PPT 第 14–15 页 · [34:02–43:03]</small></div>
+<p class="intro">美国版权局在 2023–2024 年的 AI 研究中收到超过一万份公众意见。小说家 Heidi Bond 用三个 C 概括了许多创作者的诉求。讲师特别提醒，有人愿意参加训练，有人不在意，也有人反对，不能把所有创作者的答案合成一个。<small class="ref">PPT 第 15 页 · [34:02–35:34、38:34–39:21]</small></p>
+<div class="trio">
+<div><h3><span>Consent · 同意</span>谁能作决定？</h3><p>作者希望能主动加入（opt in），也能选择退出（opt out）。试想一家报社允许读者转载文章链接。仅凭这个安排，你能否指出哪位权利人同意把全文用于模型训练，允许的用途又有哪些？</p><small class="ref">PPT 第 15 页 · [35:34–36:18] · 延伸提问</small></div>
+<div><h3><span>Credit · 署名与透明度</span>作者怎样查证？</h3><p>一条引用可以告诉读者去哪儿核对这次回答。作者另想知道，自己的文章是否进过训练集。讲师介绍了一项设想，让作者提交网址或自有文本来查询。即使模型开放权重，训练清单也可能没有公开。</p><small class="ref">PPT 第 15 页 · [36:18–37:49、40:50–41:35]</small></div>
+<div><h3><span>Compensation · 报酬</span>谁能分享收益？</h3><p>愿意参加的人还想知道，使用作品带来的利润怎样分配。回答里出现报社名称，说明读者能看到出处。要知道报社或记者实际获得多少收入，还得另查分配安排。课件把如何大规模落实留作开放题。</p><small class="ref">PPT 第 15 页 · [37:49–38:34、40:50–43:03]</small></div>
+</div>
+<div class="news">
+<figure>
+<svg viewBox="0 0 422 122" role="img" aria-labelledby="flow-title"><title id="flow-title">读到 AI 摘要后，读者可以停在摘要，也可以点击原文。回到原站才有机会带来访问。</title>
+<g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M105 61H127Q137 61 137 51V29Q137 23 147 23H169M137 51V93Q137 99 147 99H169M275 99H313"/><path d="M162 18L169 23 162 28M162 94L169 99 162 104M306 94L313 99 306 104"/></g>
+<g text-anchor="middle"><g><rect x="1" y="39" width="104" height="44" rx="5"/><text x="53" y="67">AI 摘要</text></g>
+<g><rect x="171" y="1" width="104" height="44" rx="5"/><text x="223" y="29">停在摘要</text></g>
+<g><rect x="171" y="77" width="104" height="44" rx="5"/><text x="223" y="105">点击链接</text></g>
+<g><rect x="315" y="77" width="106" height="44" rx="5"/><text x="368" y="105">访问原站</text></g></g>
+<path d="M275 23H367" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 5"/><path d="M369 17V29" stroke="currentColor" stroke-width="2"/></svg>
+<figcaption>一个链接，两种阅读路径 · [40:50–43:03]</figcaption></figure>
+<div><h3>谁来支付下一次采访的费用？</h3><p>新闻机构争取保留链接，读者可以回查事实，原站也有机会获得访问。学生追问，如果读者看完摘要就走了呢？讲师承认，真正点进原文的人很少。即使回答换了措辞，广告和订阅收入仍可能受损。判断是否沿用了报道的表达，和追问下一篇报道靠什么维持，两件事都值得做。</p><small class="ref">PPT 第 14 页 · [31:44–33:19、40:50–43:03]</small></div>
+</div>
+</section>
+<section class="chapter page" id="fair">
+<div class="heading"><h2><span class="section-id">04</span>合理使用（fair use）四要素</h2><span class="flag">课程未展开 · 以下为课外补充</span></div>
+<p class="intro">讲师举例，为了分析一件艺术品，教师把它放进幻灯片，让学生看清正在讨论的细节。<b>字幕只给了概括，没有列出四要素，也没有逐项适用分析。</b>下面沿用《L09 补讲》中的照片，比较封闭课堂讲解构图和公开招生海报两种用途。<small class="ref">课堂概括见 PPT 第 11 页 [18:36–19:20] · 设例见补讲 §2.1 · 法定要素见《美国法典》第 17 编第 107 条</small></p>
+<div class="factors">
+<article><h3>使用的目的与性质<span lang="en">Purpose and character of the use</span></h3><p>为什么使用这张照片？老师讲构图，需要学生看清主体和背景的位置。招生海报把同一张照片当作宣传背景。要分别说明用途、商业性质和非营利教育目的，单凭使用者是学校还无法判断。</p><small class="ref">17 U.S.C. §107(1) · 补讲 §2.1</small></article>
+<article><h3>受版权保护作品的性质<span lang="en">Nature of the copyrighted work</span></h3><p>原作有哪些创作选择？摄影师如何取景、布光、安排人物？还要记录照片是否已发表。把课堂换成海报，用途变了，摄影师在原作中作出的这些选择依然相同。</p><small class="ref">17 U.S.C. §107(2) · 补讲 §2.1</small></article>
+<article><h3>取用的数量与重要性<span lang="en">Amount and substantiality</span></h3><p>用了原作的多少，是否取到了核心表达？讲全图构图，教师可以说明为什么要看到四边的留白。海报即使只截一个局部，也要看这个局部是否恰好取走了照片中最有表现力的部分。</p><small class="ref">17 U.S.C. §107(3) · 补讲 §2.1</small></article>
+<article><h3>对潜在市场或作品价值的影响<span lang="en">Effect on the potential market or value</span></h3><p>观众能否用展示的副本代替原图？课堂只展示低清版本，海报则面向公众发布。还要追问，如果同类使用普遍发生，会怎样影响摄影师原有或合理可预期的图片授权市场？</p><small class="ref">17 U.S.C. §107(4) · 补讲 §2.1</small></article>
+</div>
+<p class="balance"><b>回到小说。</b>先写明在评估哪一次使用，再把目的、原作、取用范围和市场影响放在一起权衡。没有固定的安全比例，也不能按四项投票。仅凭课堂上的教学例子，无法推断整本小说用于训练就一定属于合理使用。<small class="ref">PPT 第 11 页 · [18:36–20:53] · 17 U.S.C. §107 · 美国版权局《Fair Use Index》</small></p>
+</section>
+<footer class="chapter" id="recap"><h2>如果你只记三件事</h2>
+<ol class="trio">
+<li><b>01　分开查训练和生成</b>先查副本如何取得、训练依据是什么。再查输出中人的贡献，以及是否改编了他人的表达。<small>PPT 第 11–13 页 · [27:05–29:26] · 补讲 §2.2</small></li>
+<li><b>02　分清裁决、和解和待决</b>读裁决要看它处理了哪一次使用。读和解金额要看适用对象。待决案件还没有最终答案。<small>PPT 第 11 页 · [17:52–20:04]</small></li>
+<li><b>03　把三个 C 分别问完</b>谁同意了？谁的作品能查到？收益分给了谁？这三项创作者诉求本身不能判定侵权。<small>PPT 第 15 页 · [35:34–38:34]</small></li>
+</ol></footer>
+<div class="footline"><span>CS193T · L09　Cynthia Bailey　｜　PPT 页码含封面，方括号内为课堂录像时间。补讲、设例与推演均另行标注。</span><a href="#top">回到全景图 ↑</a></div>
+</main>
+</body>
+</html>

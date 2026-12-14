@@ -1,0 +1,47 @@
+Attention Is All You Need
+
+Ashish Vaswani*
+
+Noam Shazeer*
+
+Niki Parmar*
+
+Jakob Uszkoreit*
+
+Google Brain
+
+Google Brain
+
+Google Research
+
+Google Research
+
+<EMAIL-REDACTED>
+
+<EMAIL-REDACTED>
+
+<EMAIL-REDACTED>
+
+<EMAIL-REDACTED>
+
+Llion Jones*
+
+Aidan N. Gomez* ¢
+
+Lukasz Kaiser*
+
+Google Research
+
+University of Toronto
+
+Google Brain
+
+<EMAIL-REDACTED>
+
+<EMAIL-REDACTED>
+
+<EMAIL-REDACTED>
+
+Illia Polosukhin* +
+
+<EMAIL-REDACTED>

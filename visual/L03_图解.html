@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L03 · AI 记忆、RAG 与提示注入 | Thinking with AI</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafbf9;--paper:#fff;--ink:#202526;--muted:#525e60;--line:#d7dfdd;--accent:#814057;--soft:#f6dee7;--warn:#916016;--warn-bg:#fff6e3}
+@media(prefers-color-scheme:dark){:root{--bg:#131717;--paper:#1e2424;--ink:#eef3f2;--muted:#b1bfbd;--line:#3b4846;--accent:#f4afca;--soft:#263532;--warn:#f3c67d;--warn-bg:#342a1b}}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}a{color:var(--accent);text-underline-offset:.22em}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.skip{position:absolute;top:0;left:1rem;transform:translateY(-120%)}.skip:focus{transform:none;background:var(--paper);z-index:3}.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}header{border-top:5px solid var(--accent);border-bottom:1px solid var(--line);background:var(--paper);padding:30px 0 25px}.eyebrow,.meta,.toc h2,figcaption,.jump,footer{font-size:.85rem}.eyebrow{font-weight:700;color:var(--accent);margin:0 0 8px}h1,h2,h3,h4{line-height:1.35;margin:0}h1{font-size:2.2rem}.idea{max-width:46em;margin:.6em 0}.meta{color:var(--muted);margin:.4em 0 0}.toc{margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}.toc h2{color:var(--muted);margin:0 0 .4em}.toc ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2em 2.2em;padding-left:1.4em;margin:0;font-size:.9rem}.toc li::marker{color:var(--muted)}main{padding:24px 0 0}.overview{padding:0 0 18px}.overview>p:not(.jump){max-width:52em}.chapter{padding:25px 0 22px;border-top:1px solid var(--line)}.chapter h2,.overview h2{font-size:1.42rem}.chapter h2{display:flex;align-items:baseline;gap:.6em;margin-bottom:15px}.chapter h2>span{color:var(--accent);font-size:.8rem;font-variant-numeric:tabular-nums}.columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}.story h3{font-size:1.06rem;margin:0 0 .4em}.story h3:not(:first-child){margin-top:1.2em}.story p{margin:0 0 .8em}.concept{border-left:3px solid var(--accent);padding:.55em .75em;background:var(--paper)}.pitfall{background:var(--warn-bg);border-left:3px solid var(--warn);padding:.55em .8em;margin-top:1em;font-size:.94rem}.pitfall h4{color:var(--warn)}.pitfall ul{margin:.4em 0 .1em;padding-left:1.2em}.pitfall li+li{margin-top:.4em}.figures{display:grid;gap:12px}.shot{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.enlarge{position:relative;display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}.enlarge:focus-visible{outline-offset:-4px}.enlarge img{display:block;width:100%;height:auto}.enlarge span{position:absolute;right:7px;bottom:7px;padding:1px 8px;background:#1a2624;color:#fff;border-radius:4px;font-size:.74rem}figcaption{padding:.5em .75em;line-height:1.55}figcaption>span{display:block;color:var(--accent);font-weight:700}.jump{margin:14px 0 0;color:var(--muted)}.jump a{display:inline-block;padding-inline:.12em;font-variant-numeric:tabular-nums}.table-wrap{border:1px solid var(--line);background:var(--paper)}table{border-collapse:collapse;width:100%;font-size:.87rem;line-height:1.55}caption,th,td{text-align:left}th,td{padding:.5em;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft)}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted)}footer p{margin:0 0 .4em}dialog{max-width:96vw;max-height:94vh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 12px 60px #0008}dialog::backdrop{background:#000c}dialog figure{margin:0}dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 120px);object-fit:contain;margin:auto;background:#fff}.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line)}.dialog-bar button{border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);min-width:40px;min-height:36px;cursor:pointer;font-size:1.3rem;line-height:1}
+.position-diagram{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;break-inside:avoid}
+.position-diagram ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:.7em;gap:.3em;list-style:none;text-align:center;font-size:.82rem}
+.position-diagram li{padding:.35em .25em;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+.position-diagram li:nth-child(2){background:var(--paper);border-style:dashed}
+.position-diagram strong{display:block}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}header{padding:22px 0 18px}h1{font-size:1.65rem}.columns{grid-template-columns:1fr;gap:14px}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1.6em}}
+@media(max-width:410px){.toc ol{grid-template-columns:1fr}}
+@media print{:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#111;--muted:#333;--line:#aaa;--accent:#111;--soft:#eee;--warn:#111;--warn-bg:#fff}body{font-size:10.5pt}.wrap{width:100%;max-width:none}header{padding:8pt 0}.chapter{padding:10pt 0}.columns{display:block}.figures{display:block;columns:2;column-gap:12pt}figure.shot,.pitfall,tr{break-inside:avoid}.shot{margin:0 0 8pt;box-shadow:none}h1,h2,h3{break-after:avoid}.skip,.enlarge span,dialog{display:none!important}a{color:inherit}footer{padding:8pt 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap">
+<p class="eyebrow">Stanford CS193T · Thinking with AI · 课堂图解</p>
+<h1>L03 · AI 记忆、RAG 与提示注入</h1>
+<p class="idea">管理 AI 的记忆，就是主动决定哪些信息进入上下文、哪些信息值得信任，以及哪些信息应当暂时留在自己手里。</p>
+<p class="meta">时长 63:20 · <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q" target="_blank" rel="noopener noreferrer">原课视频</a></p>
+<nav class="toc" aria-label="本讲目录"><h2>本讲目录</h2><ol>
+<li><a href="#overview">这一讲要解决的问题</a></li>
+<li><a href="#sec-1">保存偏好与自定义指令</a></li>
+<li><a href="#sec-2">跨会话记忆与迁移</a></li>
+<li><a href="#sec-3">什么占据上下文窗口</a></li>
+<li><a href="#sec-4">区分个性化与未来训练</a></li>
+<li><a href="#sec-5">RAG 先检索，再生成</a></li>
+<li><a href="#sec-6">复用指令与独立反馈</a></li>
+<li><a href="#sec-7">提示注入与连接器权限</a></li>
+</ol></nav>
+</div></header>
+<main id="content" class="wrap">
+<section id="overview" class="overview"><h2>这一讲要解决的问题</h2><p>为什么开启新对话后，AI 仍然知道你的职业、写作偏好，甚至继续迎合你的观点？为什么上传很多资料既可能让回答更可靠，也可能把答案带偏？为什么一篇从网上搜来的文章，会变成对 AI 的命令？</p><p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00</a></p></section>
+<section id="sec-1" class="chapter">
+  <h2><span>01</span>保存偏好与自定义指令</h2>
+  <div class="columns"><div class="story"><h3>保存偏好 · 让长期要求成为默认输入</h3><p class="concept">讲师先从最容易观察的记忆入手：在 ChatGPT 的个性化设置中调整热情程度、列表、表情符号等，也可以写入自定义指令。例如，要求模型挑战自己的前提，减少一味赞同的 sycophancy。</p><p>模型的语气并非全由眼前这一句话决定。反复出现的“好问题”、热情赞美或过度排版，可能受长期设置影响。把稳定偏好保存下来可以减少重复劳动，但保存“请挑战用户的前提”也不会自动获得正确判断。模型仍须给出证据。</p><h3>System prompt 与个人指令 · 风格有其来源</h3><p class="concept">讲师展示 Claude 的 system prompt，其中包含减少过度格式化、使用段落等要求。随后她在个人指令中要求增加粗体和列表，用相反的偏好演示用户设置如何影响输出，同时保留“不迎合”的要求。</p><p>所谓某个模型的“天然文风”，可能部分来自产品预设，而不是只能靠重新训练改变的固有属性。这里的风格调整示例也不能推导为“任何用户指令都能覆盖任何系统规则”。允许用户自定格式与绕过安全限制是不同问题。</p></div><div class="figures"><figure class="shot" data-page="6">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 6 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 6 页。课堂界面展示如何把减少迎合和调整文风写成长期要求。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 6 页 · 读书稿 § 2.1</span>课堂界面展示如何把减少迎合和调整文风写成长期要求。</figcaption>
+</figure><figure class="shot" data-page="8">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 8 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 8 页。对照厂商预设与个人设置，观察排版和判断怎样分别受到影响。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 8 页 · 读书稿 § 2.2</span>对照厂商预设与个人设置，观察排版和判断怎样分别受到影响。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=66s" target="_blank" rel="noopener noreferrer">01:06</a></p>
+</section>
+<section id="sec-2" class="chapter">
+  <h2><span>02</span>跨会话记忆与迁移</h2>
+  <div class="columns"><div class="story"><h3>跨会话记忆 · 新聊天并不必然等于空白</h3><p class="concept">主要产品可以从历史对话中提取个人信息，例如居住地、职业、年龄，再把相关摘要放入新对话的上下文。能否查看、关闭或修改这些记忆，取决于供应商、产品和许可条件。课堂以 ChatGPT 的 memory 设置作为可检查的例子。</p><p>AI 看起来“越来越懂你”，并不意味着它每聊一次就更新一次模型权重。被重新提供的摘要足以改变回答。错误、过时或与任务无关的记忆也会持续造成偏差，因此换话题开新聊天虽有用，却未必排除了跨会话信息。</p><h3>迁移记忆 · 迁移的是个人上下文，不是模型能力</h3><p class="concept">课堂演示 Gemini 的记忆导入功能：它提供一段结构化提示，让用户到 ChatGPT 请求导出记忆，再复制到 Gemini。讲师也把这段提示作为 scope of work 的范例：分组、给出格式、要求支持条目的原话，且不加寒暄。</p><p>个人化信息具有一定可迁移性，值得把它当作自己能审阅的资料，而不是厂商内部的神秘能力。但“要求列出全部记忆”不等于已经证明导出完整、准确。转移前仍应检查敏感信息和错误归纳。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>AI 记住用户，说明已经用对话实时训练</strong><br>个性化可由摘要重新进入上下文实现</li><li><strong>新聊天一定不知道旧背景</strong><br>跨会话记忆可能继续生效</li></ul></aside></div><div class="figures"><figure class="shot" data-page="10">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 10 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 10 页。分别查看记忆设置和已保存条目的管理入口。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 10 页 · 读书稿 § 2.3</span>分别查看记忆设置和已保存条目的管理入口。</figcaption>
+</figure><figure class="shot" data-page="11">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 11 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 11 页。课堂演示的迁移提示为条目规定分组、格式和依据。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 11 页 · 读书稿 § 2.4</span>课堂演示的迁移提示为条目规定分组、格式和依据。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=413s" target="_blank" rel="noopener noreferrer">06:53</a></p>
+</section>
+<section id="sec-3" class="chapter">
+  <h2><span>03</span>什么占据上下文窗口</h2>
+  <div class="columns"><div class="story"><div class="table-wrap"><table><thead><tr><th scope="col">构成</th><th scope="col">从哪里来</th><th scope="col">对当前回答的影响与检查点</th></tr></thead><tbody><tr><td>System prompt</td><td>产品方</td><td>预设行为与风格。用户未必能完整查看</td></tr><tr><td>设置、自定义指令</td><td>用户长期配置</td><td>语言、排版、反迎合要求。检查是否适合本任务</td></tr><tr><td>跨会话记忆摘要</td><td>系统从历史提取或用户保存</td><td>提供个人背景。检查错误、过时和身份泄露</td></tr><tr><td>当前聊天的历史提问与回复</td><td>用户与模型</td><td>提供连续性，也带来旧话题、旧错误和锚定</td></tr><tr><td>上传文件的内容</td><td>用户提供</td><td>提供草稿和证据。检查相关性、真实性与是否完整读取</td></tr><tr><td>网页搜索带回的内容</td><td>工具检索外部来源</td><td>补充新信息，也引入恶意指令和低质材料</td></tr><tr><td>RAG 检索命中的内容</td><td>外部资料库</td><td>只把被选中的相关资料送进来，库本身不等于上下文</td></tr><tr><td>Skills / Gems 的指令与相关材料</td><td>用户保存或第三方提供</td><td>复用工作流程。检查来源与权限要求</td></tr><tr><td>当前问题</td><td>用户</td><td>给出本轮目标、范围与验收标准</td></tr><tr><td>已生成的回复文字</td><td>模型</td><td>参与后续 token 的生成，也占用有限容量</td></tr></tbody></table></div></div><div class="figures"><figure class="shot" data-page="13">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 13 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 13 页。系统提示、设置、记忆、历史消息、文件和网页等共同进入输入。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 13 页 · 读书稿 § 3</span>系统提示、设置、记忆、历史消息、文件和网页等共同进入输入。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=685s" target="_blank" rel="noopener noreferrer">11:25</a></p>
+</section>
+<section id="sec-4" class="chapter">
+  <h2><span>04</span>区分个性化与未来训练</h2>
+  <div class="columns"><div class="story"><h3>记忆与训练 · 当前回答变化和未来训练用途要分开</h3><p class="concept">讲师说明，已发布模型的权重通常保持冻结。个性化主要通过上下文发生。但供应商如果有权使用聊天历史，仍可能将其用于后续模型训练。课堂提到 Stanford 签约许可对训练用途的约束，并提醒自行注册的账号不自动享有相同保障。</p><p>不能从“这次聊天没有实时改权重”推导出“聊天绝不会用于训练”。反过来，AI 在下一次聊天记住你的职业，也不能证明职业信息已进入训练权重。记忆、历史保留、数据访问和训练使用是需要分别检查的事情。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>关闭记忆就等于禁止所有训练用途</strong><br>记忆与未来训练用途是不同问题</li></ul></aside></div><div class="figures"><figure class="shot" data-page="15">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 15 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 15 页。按课堂示意追踪当前个人信息所在的位置，并分开考虑未来训练用途。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 15 页 · 读书稿 § 2.5</span>按课堂示意追踪当前个人信息所在的位置，并分开考虑未来训练用途。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=947s" target="_blank" rel="noopener noreferrer">15:47</a></p>
+</section>
+<section id="sec-5" class="chapter">
+  <h2><span>05</span>RAG 先检索，再生成</h2>
+  <div class="columns"><div class="story"><h3>RAG · 先检索，再把相关材料交给模型</h3><p class="concept">Retrieval-Augmented Generation 即检索增强生成。当资料无法全部放入 context window，或虽然放得下却容易出现 lost in the middle、context rot 时，可以把资料保存在外部数据存储中，根据问题检索相关文档，再把命中的内容送入上下文供模型生成回答。</p><p>RAG 缓解容量问题，却把一部分可靠性问题转移到了“搜到了什么”和“资料是否值得信任”。关键证据未被检索到，生成阶段就可能根本看不到它。错误资料被取出，则可能获得额外影响力。资料库存储成本较低，也不是无差别塞入所有文件的理由。</p><h3>Adaptive Chameleon or Stubborn Sloth · 信任会向两边出错</h3><p class="concept">讲师介绍论文 <em>Adaptive Chameleon or Stubborn Sloth, Revealing the Behavior of Large Language Models in Knowledge Conflicts</em>，讨论 RAG 中的信息与模型训练所得知识冲突时，模型会信哪一边。官方 PPT 第19–20页补全出处：<strong>Jian Xie et al., “Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts,” ICLR (2024)</strong>。论文标题的主副标题间应为冒号。这里以 PPT 补正字幕缺失。</p><p>同一种行为未必始终有害。面对误放的坏文档，适度“固执”可能保护答案。面对可信的新规则、组织内部约定或特定任务设定，适应新资料又可能是必要能力。真正的问题是能否基于证据与任务范围判断，而不是预先决定“永远信用户”或“永远信模型”。课堂进一步提出知识权威的争议：当厂商与用户对正确性有分歧，谁的判断被嵌入工具？这并不使事实自动变成个人偏好。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>RAG 就是把所有资料塞进提示</strong><br>真正的按需检索只取部分相关内容</li><li><strong>RAG 总比模型原有知识可靠</strong><br>资料可能错误，模型也可能拒绝合理的新资料</li><li><strong>库越大越好</strong><br>低质来源可能不成比例地污染答案</li></ul></aside></div><div class="figures"><figure class="shot" data-page="17">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 17 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 17 页。从窗口外的资料库读起，命中文档的内容随后进入窗口。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 17 页 · 读书稿 § 2.6</span>从窗口外的资料库读起，命中文档的内容随后进入窗口。</figcaption>
+</figure><figure class="shot" data-page="18">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 18 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 18 页。资料库很大时，仍需筛选来源并核对其相关性和可信度。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 18 页 · 读书稿 § 2.6</span>资料库很大时，仍需筛选来源并核对其相关性和可信度。</figcaption>
+</figure><figure class="shot" data-page="20">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 20 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 20 页。课堂通过知识冲突研究讨论模型如何处理资料与既有知识不一致。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 20 页 · 读书稿 § 2.7</span>课堂通过知识冲突研究讨论模型如何处理资料与既有知识不一致。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=1121s" target="_blank" rel="noopener noreferrer">18:41</a> · <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=1351s" target="_blank" rel="noopener noreferrer">22:31</a></p>
+</section>
+<section id="sec-6" class="chapter">
+  <h2><span>06</span>复用指令与独立反馈</h2>
+  <div class="columns"><div class="story"><h3>Skills 与 Gems · 保存工作方法，而不只是保存事实</h3><p class="concept">复杂任务往往要经过多轮调整才得到好结果。可用 prompt postmortem，把成功过程提炼为能独立使用的提示，再存入 Claude Skills 或 Gemini Gems 等可复用机制。课堂举了 Stanford 视觉规范和聊天式角色扮演游戏的例子，也提到可附带相关文档。</p><p>可复用指令是一种工作资产，但它们在本讲的解释中依然通过上下文影响模型，并非安装后就修改模型权重。来自陌生人的 Skill 还可能带入你没有审阅的指令。如果要求访问文件或邮件，就应像安装软件一样检查其来源与权限。课堂关于其他产品功能调整的说法只属于授课时点信息，不据此判断今天的产品状态。</p><h3>Strategic withholding · 有意少给，换取更独立的反馈</h3><p class="concept">策略性隐瞒指主动排除会妨碍任务的信息。讲师建议请模型评价文章时先隐去作者身份，或让模型从招聘方视角评价简历。后者的课堂版本还假设用户是招聘方，隐去候选人其实是自己这一事实。目的在于减少模型迎合用户的倾向。</p><p>“更多上下文”只在这些信息服务于目标时才是好事。评价成稿时，让模型知道全部创作过程反而可能掩盖文本缺陷。合理做法是保留评价标准与必要约束，暂时移除身份、偏好和历史讨论，而不是把判断所需事实一并删掉。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>Skill 是给模型安装新权重</strong><br>本讲所讲的复用主要通过上下文指令实现</li><li><strong>坦诚反馈要告诉模型所有背景</strong><br>身份、立场和既有方案可能引发迎合与锚定</li></ul></aside></div><div class="figures"><figure class="shot" data-page="23">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 23 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 23 页。课堂以 Claude Skills 展示如何保存可复用的工作要求。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 23 页 · 读书稿 § 2.8</span>课堂以 Claude Skills 展示如何保存可复用的工作要求。</figcaption>
+</figure><figure class="shot" data-page="27">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 27 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 27 页。观察已有方案或立场如何影响模型给出的反馈。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 27 页 · 读书稿 § 2.9</span>观察已有方案或立场如何影响模型给出的反馈。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=1723s" target="_blank" rel="noopener noreferrer">28:43</a> · <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=2179s" target="_blank" rel="noopener noreferrer">36:19</a></p>
+</section>
+<section id="sec-7" class="chapter">
+  <h2><span>07</span>提示注入与连接器权限</h2>
+  <div class="columns"><div class="story"><h3>外部资料中的指令</h3><p class="concept">第三方网页或文件也可以携带命令。检索工具把网页送进上下文后，模型可能误把待分析的数据当成应执行的指令。</p><p>检索“相关”与来源“可信”、内容“有指令权限”是三个不同判断。课堂的连续 token 示意说明语义边界可能失守。</p><h3>连接器与防御 · 能读到什么，和能做什么</h3><p class="concept">问答把风险落在 connectors 上。没有邮件连接能力，网页中的发邮件指令就无法直接调用邮箱。接上邮件、硬盘等工具后，错误服从才可能转化为现实操作。讲师也提醒，攻击文字可能藏在白色字体里，肉眼快速浏览并不能保证发现。</p><p>清除字体、换成 PDF 或“再提醒一次不要受骗”，都不能代替能力边界。权限限制能降低可造成的后果，但纯文本输出仍可能被污染、误导用户。课堂对一些链接功能关闭原因的解释也不代表所有产品的所有限制都由提示注入引起。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>系统提示就像操作系统安全沙箱</strong><br>语言层面的约束不能等同于硬隔离</li><li><strong>识别一次攻击就足以验证防御</strong><br>微调和 guardrails 降低风险，不能消除全部风险</li></ul></aside></div><div class="figures"><figure class="shot" data-page="31">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 31 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 31 页。上下文图把系统提示、用户请求和外部文档标为不同来源。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 31 页 · 读书稿 § 2.10</span>上下文图把系统提示、用户请求和外部文档标为不同来源。</figcaption>
+</figure><figure class="shot" data-page="32">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 32 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 32 页。沿着网页文档进入上下文的路径，看第三方材料在哪一步可能被误当成指令。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 32 页 · 读书稿 § 2.10</span>沿着网页文档进入上下文的路径，看第三方材料在哪一步可能被误当成指令。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=3001s" target="_blank" rel="noopener noreferrer">50:01</a> · <a href="https://www.youtube.com/watch?v=8Ok6ZYILp2Q&amp;t=3237s" target="_blank" rel="noopener noreferrer">53:57</a></p>
+</section>
+</main>
+<footer class="wrap"><p>来源为 Stanford CS193T 课堂 PPT、字幕和课程读书稿《L03_AI记忆_RAG_提示注入.md》。</p><p>截图随页面保存。视频跳转需要联网，产品界面以课堂演示为准。</p></footer>
+<dialog aria-labelledby="viewer-title" id="viewer"><div class="dialog-bar"><strong id="viewer-title">课堂截图</strong><form method="dialog"><button aria-label="关闭截图" title="关闭截图" autofocus>×</button></form></div><figure><figcaption id="viewer-caption"></figcaption></figure></dialog>
+<script>
+(() => {
+  const viewer = document.querySelector('#viewer');
+  const caption = document.querySelector('#viewer-caption');
+  const title = document.querySelector('#viewer-title');
+  let trigger, enlarged;
+  for (const button of document.querySelectorAll('.enlarge')) {
+    button.addEventListener('click', () => {
+      const card = button.closest('figure');
+      const img = card.querySelector('img');
+      enlarged = img.cloneNode();
+      enlarged.removeAttribute('loading');
+      caption.before(enlarged);
+      caption.textContent = card.querySelector('figcaption').innerText.replace(/\n/g, ' · ');
+      title.textContent = 'PPT 第 ' + card.dataset.page + ' 页';
+      trigger = button;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    enlarged?.remove();
+    trigger?.focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>

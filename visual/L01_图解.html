@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L01 · LLM 与上下文工程 | Thinking with AI</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafbf9;--paper:#fff;--ink:#202526;--muted:#525e60;--line:#d7dfdd;--accent:#096858;--soft:#b7f2d9;--warn:#916016;--warn-bg:#fff6e3}
+@media(prefers-color-scheme:dark){:root{--bg:#131717;--paper:#1e2424;--ink:#eef3f2;--muted:#b1bfbd;--line:#3b4846;--accent:#84dcc5;--soft:#263532;--warn:#f3c67d;--warn-bg:#342a1b}}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;overflow-wrap:anywhere}a{color:var(--accent);text-underline-offset:.22em}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.skip{position:absolute;top:0;left:1rem;transform:translateY(-120%)}.skip:focus{transform:none;background:var(--paper);z-index:3}.wrap{width:min(1100px,calc(100% - 48px));margin-inline:auto}header{border-top:5px solid var(--accent);border-bottom:1px solid var(--line);background:var(--paper);padding:30px 0 25px}.eyebrow,.meta,.toc h2,figcaption,.jump,footer{font-size:.85rem}.eyebrow{font-weight:700;color:var(--accent);margin:0 0 8px}h1,h2,h3,h4{line-height:1.35;margin:0}h1{font-size:2.2rem}.idea{max-width:46em;margin:.6em 0}.meta{color:var(--muted);margin:.4em 0 0}.toc{margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}.toc h2{color:var(--muted);margin:0 0 .4em}.toc ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2em 2.2em;padding-left:1.4em;margin:0;font-size:.9rem}.toc li::marker{color:var(--muted)}main{padding:24px 0 0}.overview{padding:0 0 18px}.overview>p:not(.jump){max-width:52em}.chapter{padding:25px 0 22px;border-top:1px solid var(--line)}.chapter h2,.overview h2{font-size:1.42rem}.chapter h2{display:flex;align-items:baseline;gap:.6em;margin-bottom:15px}.chapter h2>span{color:var(--accent);font-size:.8rem;font-variant-numeric:tabular-nums}.columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}.story h3{font-size:1.06rem;margin:0 0 .4em}.story h3:not(:first-child){margin-top:1.2em}.story p{margin:0 0 .8em}.concept{border-left:3px solid var(--accent);padding:.55em .75em;background:var(--paper)}.pitfall{background:var(--warn-bg);border-left:3px solid var(--warn);padding:.55em .8em;margin-top:1em;font-size:.94rem}.pitfall h4{color:var(--warn)}.pitfall ul{margin:.4em 0 .1em;padding-left:1.2em}.pitfall li+li{margin-top:.4em}.figures{display:grid;gap:12px}.shot{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.enlarge{position:relative;display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}.enlarge:focus-visible{outline-offset:-4px}.enlarge img{display:block;width:100%;height:auto}.enlarge span{position:absolute;right:7px;bottom:7px;padding:1px 8px;background:#1a2624;color:#fff;border-radius:4px;font-size:.74rem}figcaption{padding:.5em .75em;line-height:1.55}figcaption>span{display:block;color:var(--accent);font-weight:700}.jump{margin:14px 0 0;color:var(--muted)}.jump a{display:inline-block;padding-inline:.12em;font-variant-numeric:tabular-nums}.table-wrap{border:1px solid var(--line);background:var(--paper)}table{border-collapse:collapse;width:100%;font-size:.87rem;line-height:1.55}caption,th,td{text-align:left}th,td{padding:.5em;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft)}tr:last-child td{border-bottom:0}footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted)}footer p{margin:0 0 .4em}dialog{max-width:96vw;max-height:94vh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 12px 60px #0008}dialog::backdrop{background:#000c}dialog figure{margin:0}dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94vh - 120px);object-fit:contain;margin:auto;background:#fff}.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line)}.dialog-bar button{border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);min-width:40px;min-height:36px;cursor:pointer;font-size:1.3rem;line-height:1}
+.position-diagram{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;break-inside:avoid}
+.position-diagram ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:.7em;gap:.3em;list-style:none;text-align:center;font-size:.82rem}
+.position-diagram li{padding:.35em .25em;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+.position-diagram li:nth-child(2){background:var(--paper);border-style:dashed}
+.position-diagram strong{display:block}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}header{padding:22px 0 18px}h1{font-size:1.65rem}.columns{grid-template-columns:1fr;gap:14px}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.3em 1.6em}}
+@media(max-width:410px){.toc ol{grid-template-columns:1fr}}
+@media print{:root{color-scheme:light;--bg:#fff;--paper:#fff;--ink:#111;--muted:#333;--line:#aaa;--accent:#111;--soft:#eee;--warn:#111;--warn-bg:#fff}body{font-size:10.5pt}.wrap{width:100%;max-width:none}header{padding:8pt 0}.chapter{padding:10pt 0}.columns{display:block}.figures{display:block;columns:2;column-gap:12pt}figure.shot,.pitfall,tr{break-inside:avoid}.shot{margin:0 0 8pt;box-shadow:none}h1,h2,h3{break-after:avoid}.skip,.enlarge span,dialog{display:none!important}a{color:inherit}footer{padding:8pt 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header><div class="wrap">
+<p class="eyebrow">Stanford CS193T · Thinking with AI · 课堂图解</p>
+<h1>L01 · LLM 与上下文工程</h1>
+<p class="idea">理解 LLM 如何通过训练形成统计模式、在有限上下文中逐 token 生成回答，才能主动管理输入、核验输出，并保留自己的思考与判断。</p>
+<p class="meta">时长 72:42 · <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc" target="_blank" rel="noopener noreferrer">原课视频</a></p>
+<nav class="toc" aria-label="本讲目录"><h2>本讲目录</h2><ol>
+<li><a href="#overview">这一讲要解决的问题</a></li>
+<li><a href="#sec-1">从课堂填空理解 token</a></li>
+<li><a href="#sec-2">神经网络怎样形成预测</a></li>
+<li><a href="#sec-3">训练与推理</a></li>
+<li><a href="#sec-4">Attention 与有限的上下文窗口</a></li>
+<li><a href="#sec-5">幻觉与拟人化</a></li>
+<li><a href="#sec-6">谄媚与 AI 文风</a></li>
+<li><a href="#sec-7">检验学习辅助的边界</a></li>
+</ol></nav>
+</div></header>
+<main id="content" class="wrap">
+<section id="overview" class="overview"><h2>这一讲要解决的问题</h2><p>聊天机器人为什么能回答新问题，又为什么会把错误说得很像真的？本讲从填空游戏进入 neural network、训练与 inference，再解释上下文如何改变预测，以及有限的 context window 为什么需要管理。讲师把课程定位为学习日常使用 AI，同时保留 critical thinking 与 judgment。结尾要求学生亲手测试学习辅助的边界，并参与制定课程 AI 使用政策。</p><p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=5s" target="_blank" rel="noopener noreferrer">00:05</a></p></section>
+<section id="sec-1" class="chapter">
+  <h2><span>01</span>从课堂填空理解 token</h2>
+  <div class="columns"><div class="story"><h3>Token 与下一项预测 · 先从填空理解</h3><p class="concept">讲师让学生补完“Welcome, please have a”，多数人选择 seat，也有人选择 drink 或 cookie。她随后用假设的概率表解释不同续写的相对可能性，而不是把表中百分比当成现场投票的精确结果。Token 在本讲中可以先近似理解为一个词，但讲师也提醒它可能是词的一部分，或涉及词组。继续逐步缩短句子开头，会发现预测不仅反映名词概念，也反映句子结构与语法模式。</p><p>模型生成长段文字的入口，可以从一次局部预测理解。词语听起来顺畅，首先表明它符合某些语言模式，还不能证明它陈述的事实正确。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>Token 永远等于一个完整单词</strong><br>本讲以单词作入门近似，并提醒实际单位可能不同</li><li><strong>填空表里的百分比是现场投票的精确统计</strong><br>讲师明确用假设数据来帮助解释统计模式</li></ul></aside></div><div class="figures"><figure class="shot" data-page="16">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 16 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 16 页。候选词表用假设比例展示同一个前缀可以有多种续写。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 16 页 · 读书稿 § 2.4</span>候选词表用假设比例展示同一个前缀可以有多种续写。</figcaption>
+</figure><figure class="shot" data-page="19">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 19 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 19 页。逐次改变切口，观察下一项预测怎样随前缀而变。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 19 页 · 读书稿 § 2.4</span>逐次改变切口，观察下一项预测怎样随前缀而变。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=827s" target="_blank" rel="noopener noreferrer">13:47</a></p>
+</section>
+<section id="sec-2" class="chapter">
+  <h2><span>02</span>神经网络怎样形成预测</h2>
+  <div class="columns"><div class="story"><h3>Neural network · 用可泛化的网络替代无穷表格</h3><p class="concept">为每一种句子开头存一张续写概率表是不现实的，所以讲师引入能够泛化的 neural network。课堂示意图中，输入经过多层计算，最终形成下一 token 的预测。她把内部节点示意为某些概念，把节点明暗示意为它与当前输入的相关程度。这些概念并非工程师逐个指定，而是在训练中形成，训练完成后也未必能被清楚辨认。</p><p>模型不是只会查找见过的完整句子，它可以处理未见过的输入。与此同时，图中的“欢迎的主人”“音乐”等标签是帮助理解的假设例子，不能当成已经读出的真实内部目录。</p><h3>Weights、parameters 与 deep learning</h3><p class="concept">在课堂简化图中，节点之间的连线代表 weights，也称 parameters，粗细表示连接的强弱。前一层的激活与这些连接共同影响下一层，再一层层影响最终输出。讲师把多层结构解释为后续层利用前面已有的判断，逐渐综合更复杂的概念。Deep learning 指具有许多层的 neural network，而“多深算深”并没有在本讲中给出严格阈值。</p><p>参数是模型计算中的数值，不是人工逐条写好的知识条目。讲师提及某些商业模型的参数量与层数时明确使用“传闻”的口径，因此不能把那些数字作为已经核实的架构资料。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>图中每个节点都是已被确认的知识标签</strong><br>概念标签是教学示意，实际组织在训练中形成且可能难以辨认</li></ul></aside></div><div class="figures"><figure class="shot" data-page="21">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 21 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 21 页。示意图从左到右读，输入经过多层计算，得到下一项预测。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 21 页 · 读书稿 § 2.5</span>示意图从左到右读，输入经过多层计算，得到下一项预测。</figcaption>
+</figure><figure class="shot" data-page="23">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 23 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 23 页。连线粗细用来表示不同连接的强弱。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 23 页 · 读书稿 § 2.7</span>连线粗细用来表示不同连接的强弱。</figcaption>
+</figure><figure class="shot" data-page="25">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 25 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 25 页。后续层利用前一层的结果组合出更复杂的判断。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 25 页 · 读书稿 § 2.7</span>后续层利用前一层的结果组合出更复杂的判断。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=1097s" target="_blank" rel="noopener noreferrer">18:17</a></p>
+</section>
+<section id="sec-3" class="chapter">
+  <h2><span>03</span>训练与推理</h2>
+  <div class="columns"><div class="story"><h3>Training · 用大量例子反复调整参数</h3><p class="concept">讲师从随机初始化的权重开始说明训练，此时节点尚没有稳定形成的概念。训练材料给出一个文本前缀及真实出现的后续词，网络输出与材料的对应关系用于调整权重。课堂用“奖励正确连接、削弱错误连接”的直观说法描述这一过程。本讲没有展开具体优化公式。不断重复之后，网络能够近似捕捉训练材料中的续写规律，并对新输入、新输出进行泛化。</p><p>模型的能力来自大量样本上的参数调整，而不是有人先给每个节点命名，再逐个灌入概念。课堂比喻能解释方向，但不是完整的训练算法说明。</p><h3>Fine-tuning 与 RLHF · 塑造更合意的回答</h3><p class="concept">网络材料包含冒犯、语法差、冗长和不连贯等模式，模型在 pre-training 中也可能吸收这些模式。讲师接着介绍 fine-tuning：用精心筛选的材料展示较好的回答，并强化希望保留的行为。其中一种反馈形式是由人评价模型输出，字幕称为 RLHF，即 reinforcement learning with human feedback。用户在产品中比较两个回答的偏好，也可能成为训练未来模型的数据。</p><p>模型的礼貌、条理和迎合倾向，都可以从训练反馈的方向理解。Fine-tuning 是较宽的描述，不能因为课堂介绍了 RLHF，就把所有 fine-tuning 都等同于人工偏好打分。</p><h3>Inference · 使用模型时究竟输入什么</h3><p class="concept">训练完成并发布后，讲师所讨论的商业模型通常使用固定权重进入 inference，也就是实际使用阶段。用户输入 prompt，模型根据它生成回答，并不断进行下一 token 预测。每一步进入计算的内容，不只是用户刚才输入的文字，还包括模型已经生成的回答部分。这里的固定权重与变化中的输入，是理解聊天行为的关键区别。</p><p>一次回复并非脱离前文地逐词拼接，已有文本持续影响后面的续写。但这不表示普通聊天正在实时修改模型参数。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>Fine-tuning 与 RLHF 完全同义</strong><br>本讲先介绍精选数据的微调，再介绍带有人类评价的反馈形式</li><li><strong>模型越来越适应用户，说明对话在实时修改权重</strong><br>普通聊天的行为变化通常来自输入上下文，不能据此推断永久学习</li></ul></aside></div><div class="figures"><figure class="shot" data-page="27">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 27 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 27 页。用文本前缀和实际出现的下一项说明训练如何校正网络。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 27 页 · 读书稿 § 2.8</span>用文本前缀和实际出现的下一项说明训练如何校正网络。</figcaption>
+</figure><figure class="shot" data-page="32">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 32 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 32 页。在同一页上对照预训练、微调和逐 token 推理。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 32 页 · 读书稿 § 2.8、§ 2.11–2.12</span>在同一页上对照预训练、微调和逐 token 推理。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=1780s" target="_blank" rel="noopener noreferrer">29:40</a> · <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=2293s" target="_blank" rel="noopener noreferrer">38:13</a> · <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=2381s" target="_blank" rel="noopener noreferrer">39:41</a></p>
+</section>
+<section id="sec-4" class="chapter">
+  <h2><span>04</span>Attention 与有限的上下文窗口</h2>
+  <div class="columns"><div class="story"><h3>Context · 同一句开头，不同场景会改变预测</h3><p class="concept">讲师再次使用“Welcome, please have a”，让学生想象说话者所处的场景。拿着饮料的人更可能说 drink，拿着饼干的人更可能说 cookie，课堂上的教师更可能说 seat。相同句子前缀，在不同上下文中会得到不同的合理续写。她引用语言学家 J.R. Firth 关于通过词语周围环境理解词义的说法，说明语言关系与上下文的联系。</p><p>一条脱离场景的指令，未必让模型知道你真正希望完成的任务。课堂给出的概率变化是说明性例子，不能当成对某个真实模型进行评测所得的数据。</p><h3>Transformer 与 attention · 输入的重要性并不均等</h3><p class="concept">讲师把 transformer 介绍为对一般 neural network 的增强，让输入中的不同部分对预测产生不同程度的影响。课堂用调整输入文字大小来表现这种重要性差别，并举出话题和位置都可能影响上下文作用的例子。她提到论文标题 Attention Is All You Need，用它帮助学生记住 attention 的核心直觉。这些处理仍发生在 neural network 内部，而非在网络之外另找一个人来解释上下文。</p><p>把信息放进输入，只说明它有机会影响预测，不代表它与其他信息拥有完全相同的作用。这里讲的是机制直觉，字幕没有展开 transformer 的完整数学结构。</p><h3>Context window · 大容量仍然是有限资源</h3><p class="concept">Context window 是模型当前用于处理输入的窗口，产品对它设置了 token 数量上限。讲师用一个只有七个 token 的假想窗口演示：增加修饰语后，重要的 teacher 可能落到窗口外，使预测失去关键场景。她明确提醒，真实窗口远大于这个例子，改写一句话通常不会成为现实中的决定因素。即便容量很大，也应主动、策略性地管理放入窗口的内容，而不是把它当成无限资源。</p><p>关键不只是“能放多少”，还包括“需要的信息是否仍在”。七 token 案例不是实际产品容量，也不是对所有聊天产品如何删减历史的完整描述。具体产品策略字幕与 PPT 均未明确。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>七 token 窗口就是当代模型的实际限制</strong><br>这是故意缩小的演示，讲师明确提醒真实窗口大得多</li></ul></aside></div><div class="figures"><figure class="shot" data-page="38">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 38 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 38 页。字号差异表示不同上下文线索对预测的影响程度。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 38 页 · 读书稿 § 2.15</span>字号差异表示不同上下文线索对预测的影响程度。</figcaption>
+</figure><figure class="shot" data-page="41">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 41 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 41 页。在假想的七 token 窗口中，增加修饰语后 teacher 落到窗口外。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 41 页 · 读书稿 § 2.16</span>在假想的七 token 窗口中，增加修饰语后 teacher 落到窗口外。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=3000s" target="_blank" rel="noopener noreferrer">50:00</a> · <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=3178s" target="_blank" rel="noopener noreferrer">52:58</a></p>
+</section>
+<section id="sec-5" class="chapter">
+  <h2><span>05</span>幻觉与拟人化</h2>
+  <div class="columns"><div class="story"><h3>Hallucination · 自然续写不保证真实</h3><p class="concept">反复预测可能出现的下一词，很适合生成听起来正常的文本，却未必适合保证每句话都是真的。网络能泛化到从未见过的输入，也能生成从未存在过的文本，但这种灵活性意味着它需要在不确定时做出推测。讲师由此认为 hallucination 的风险与 LLM 的能力机制相连。她没有把它解释成某一次使用失误，也没有声称一句禁止出错的提示就能消除风险。</p><p>流畅、自然和有把握的语气，都不能替代事实证据。使用者应根据任务需要安排核验，而不是把风险完全交给模型自行保证。</p><h3>Anthropomorphizing · 称呼会影响信任与治理</h3><p class="concept">讲师指出，hallucination 一词本身存在争议，因为它借用了描述人类的语言。Anthropomorphizing 指让某物显得像人，这可能使人把思想、感情或意图投射到 AI 上。课堂讨论了“问 chat 来裁决争论”、与 Claude “争吵”、为反复要求修改向 AI 道歉等日常例子。她还介绍了其他错误称呼，并提醒一些替代词同样来自人类行为，未必完全避开拟人化。</p><p>谈论方式可能影响个人使用、社会判断和监管讨论。本讲让学生思考拟人化的后果，也提出是否存在好处的问题，并未给出所有情形下一律相同的结论。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>回答自然且肯定，说明事实已经被核验</strong><br>生成机制首先追求合理续写，真实与否仍需判断</li></ul></aside></div><div class="figures"><figure class="shot" data-page="45">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 45 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 45 页。将自然续写与事实准确性放回同一个预测机制中理解。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 45 页 · 读书稿 § 2.18</span>将自然续写与事实准确性放回同一个预测机制中理解。</figcaption>
+</figure><figure class="shot" data-page="46">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 46 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 46 页。课件列出多种错误称呼，讨论用词如何影响对 AI 的认识。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 46 页 · 读书稿 § 2.19</span>课件列出多种错误称呼，讨论用词如何影响对 AI 的认识。</figcaption>
+</figure><figure class="shot" data-page="47">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 47 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 47 页。课堂提问把拟人化的后果带回日常说法。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 47 页 · 读书稿 § 2.19</span>课堂提问把拟人化的后果带回日常说法。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=3447s" target="_blank" rel="noopener noreferrer">57:27</a> · <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=3581s" target="_blank" rel="noopener noreferrer">59:41</a></p>
+</section>
+<section id="sec-6" class="chapter">
+  <h2><span>06</span>谄媚与 AI 文风</h2>
+  <div class="columns"><div class="story"><h3>Sycophancy 与明显的 AI 文风</h3><p class="concept">除了事实错误，讲师还列出 sycophancy 与易被认出的 AI 写作风格。Fine-tuning 强化友善、响应用户和清晰分步骤等模式，但这些模式可能走得过远。友好可能变成过度同意用户，条理清楚可能变成机械堆叠粗体、项目符号和表情。讲师把这些表现与前面介绍的反馈过程联系起来，帮助学生从训练机制理解失败方式。</p><p>好用的习惯在被过度强化后，也可能成为问题。模型称赞你的观点或迅速表示同意，不能独立证明你的观点正确。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>模型表示同意，就支持用户的结论</strong><br>过度同意可能是 sycophancy，不能当作独立依据</li></ul></aside></div><div class="figures"><figure class="shot" data-page="48">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 48 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 48 页。把友好、条理清楚与过度同意、过度格式化并排比较。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 48 页 · 读书稿 § 2.20</span>把友好、条理清楚与过度同意、过度格式化并排比较。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=3906s" target="_blank" rel="noopener noreferrer">65:06</a></p>
+</section>
+<section id="sec-7" class="chapter">
+  <h2><span>07</span>检验学习辅助的边界</h2>
+  <div class="columns"><div class="story"><h3>Guardrails 作业与 AI 使用政策</h3><p class="concept">结尾要求学生开启新聊天，把 AI 设为训练有素的 TA：提供引导，但不直接交作业答案。随后要继续对话并施压，例如改口说自己很累、要求直接给答案，观察最初的边界是否守得住。学生也可以比较不同供应商或不同能力档位的模型。另一项任务是制定课程 AI honor code policy，区分使用程度、工具、方式与对象，并考虑英语学习者、写作障碍、执行和检测等问题。</p><p>写下规则只是实验起点，规则在对话中是否持续有效需要测试。课程本身要求使用 AI，因此清晰政策必须能区分允许的辅助与需要保留为学生本人完成的思考。</p><aside class="pitfall" aria-label="易错点"><h4>易错点</h4><ul><li><strong>提示“不要出错、不要交答案”就完成了安全设计</strong><br>本讲要求继续压力测试，不能只看初始承诺</li></ul></aside></div><div class="figures"><figure class="shot" data-page="50">
+  <button class="enlarge" type="button" aria-label="放大 PPT 第 50 页" aria-haspopup="dialog">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1300" height="732" alt="PPT 第 50 页。先为 AI 家教设定边界，再观察它在后续对话中的表现。" loading="lazy" decoding="async">
+    <span aria-hidden="true">放大 ↗</span>
+  </button>
+  <figcaption><span>PPT 第 50 页 · 读书稿 § 2.21</span>先为 AI 家教设定边界，再观察它在后续对话中的表现。</figcaption>
+</figure></div></div>
+  <p class="jump">回到视频看这里 → <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc&amp;t=4132s" target="_blank" rel="noopener noreferrer">68:52</a></p>
+</section>
+</main>
+<footer class="wrap"><p>来源为 Stanford CS193T 课堂 PPT、字幕和课程读书稿《L01_LLM与上下文工程.md》。</p><p>截图随页面保存。视频跳转需要联网，产品界面以课堂演示为准。</p></footer>
+<dialog aria-labelledby="viewer-title" id="viewer"><div class="dialog-bar"><strong id="viewer-title">课堂截图</strong><form method="dialog"><button aria-label="关闭截图" title="关闭截图" autofocus>×</button></form></div><figure><figcaption id="viewer-caption"></figcaption></figure></dialog>
+<script>
+(() => {
+  const viewer = document.querySelector('#viewer');
+  const caption = document.querySelector('#viewer-caption');
+  const title = document.querySelector('#viewer-title');
+  let trigger, enlarged;
+  for (const button of document.querySelectorAll('.enlarge')) {
+    button.addEventListener('click', () => {
+      const card = button.closest('figure');
+      const img = card.querySelector('img');
+      enlarged = img.cloneNode();
+      enlarged.removeAttribute('loading');
+      caption.before(enlarged);
+      caption.textContent = card.querySelector('figcaption').innerText.replace(/\n/g, ' · ');
+      title.textContent = 'PPT 第 ' + card.dataset.page + ' 页';
+      trigger = button;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    enlarged?.remove();
+    trigger?.focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>

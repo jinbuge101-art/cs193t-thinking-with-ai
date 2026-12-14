@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>上下文、跨会话记忆和模型权重的改动方式</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-size="20" font-weight="bold">进阶 08　/　资料与记忆　　CONTEXT · MEMORY · WEIGHTS</text>
+<text x="44" y="119" font-size="44" font-weight="bold">它记得我的偏好，改了哪里？</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<path d="M282 179V419M518 179V419" stroke="#abc8e1" stroke-width="2"/>
+<g text-anchor="middle" font-weight="bold" fill="#2b6cb0" font-size="26"><text x="163" y="207">当前上下文</text><text x="400" y="207">跨会话记忆</text><text x="637" y="207">模型权重</text></g>
+<g fill="white" stroke="#2b6cb0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M103 234h120v67h-66l-31 21v-21h-23Z"/><path d="M125 258h76m-76 19h45"/>
+<path d="M365 232h84v70h-84z"/><path d="M347 249h84v46l-23 23h-61z"/><path d="M408 317v-22h23M363 266h50m-50 15h31"/>
+<path d="M583 245l108 56m-108 0 108-56m-108 0h108m-108 56h108" fill="none"/>
+<circle cx="583" cy="245" r="11"/><circle cx="583" cy="301" r="11"/><circle cx="691" cy="245" r="11"/><circle cx="691" cy="301" r="11"/><circle cx="637" cy="273" r="13" fill="#2f855a" stroke="white"/></g>
+<g text-anchor="middle"><g font-weight="bold"><text x="163" y="364">改一句要求</text><text x="400" y="364">改保存的偏好</text><text x="637" y="364">训练调整参数</text></g>
+<g font-size="21"><text x="163" y="405">本轮能读到</text><text x="400" y="405">新对话可能带入</text><text x="637" y="405">需要数据与算力</text></g></g>
+<text x="44" y="488">新对话仍然「先挑错再润色」，可能是系统带入了偏好。</text>
+<text x="44" y="528" fill="#c53030" font-weight="bold">先查记忆设置。普通聊天通常不会实时改动模型权重。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L01 · PPT 第30–32页　/　L03 · 07:39、16:08　/　补讲 §2.1</text>
+</svg>

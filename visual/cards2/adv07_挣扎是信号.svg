@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" fill="#1a202c" font-size="24">
+<title>有益挣扎的学习曲线示意，卡住后如何决定下一步</title>
+<path fill="#f7fafc" d="M0 0H800V600H0Z"/>
+<text x="44" y="50" fill="#2b6cb0" font-weight="bold" font-size="20">进阶 07　/　有益挣扎　　PRODUCTIVE STRUGGLE</text>
+<text x="44" y="119" font-weight="bold" font-size="44">卡住了，继续试还是要提示？</text>
+<rect x="44" y="158" width="712" height="282" rx="12" fill="#e1effc"/>
+<path d="M97 214V390H719M89 222l8-9 8 9M709 382l10 8-10 8" fill="none" stroke="#68829d" stroke-width="3"/>
+<g font-size="19"><text x="81" y="198">独立完成度</text><text x="672" y="421">练习</text><text x="100" y="421" fill="#465c70">学习曲线示意</text></g>
+<rect x="263" y="258" width="178" height="115" rx="12" fill="white"/>
+<path d="M117 363C162 358 212 295 270 295S358 313 411 293S458 247 516 247S576 214 688 214" fill="none" stroke="#2b6cb0" stroke-width="6" stroke-linecap="round"/>
+<g stroke="white" stroke-width="3"><circle cx="307" cy="297" r="9" fill="#c53030"/><circle cx="516" cy="247" r="9" fill="#2b6cb0"/><circle cx="688" cy="214" r="9" fill="#2f855a"/></g>
+<g font-size="22" font-weight="bold" text-anchor="middle"><text x="175" y="304">先尝试</text><text x="352" y="349" fill="#c53030">卡住，查错因</text><text x="487" y="216" fill="#2b6cb0">验证猜想</text><text x="636" y="264" fill="#2f855a">独立做新题</text></g>
+<text x="44" y="488">漏了第二行？用两行小表检查换行时列号有没有重置。</text>
+<text x="44" y="528" fill="#2b6cb0" font-weight="bold">有猜想就验证。反复重写没进展，只问第一处错在哪。</text>
+<text x="756" y="574" text-anchor="end" font-size="18">L08 · 29:49–31:21　/　补讲 §2.3</text>
+</svg>
